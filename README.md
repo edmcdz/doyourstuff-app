@@ -45,7 +45,7 @@ A static single-page app in plain HTML, CSS and JavaScript, with no framework an
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080/?lang=en`. The app opens in Spanish by default; use the ES/EN switch or the `lang` parameter to change it.
+Then open `http://localhost:8080`. The app opens in English by default; use the ES/EN switch or the `lang` parameter to change it.
 
 Use an HTTP server rather than opening `index.html` directly, so that `localStorage` behaves consistently.
 

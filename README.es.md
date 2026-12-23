@@ -4,7 +4,7 @@
 
 Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos, historial permanente y reportes en PDF. Sin cuentas, sin backend, sin datos en la nube.
 
-**[Ver en vivo → doyourstuff.com](https://doyourstuff.com/)** · [Licencia MIT](LICENSE)
+**[Ver en vivo → doyourstuff.com](https://doyourstuff.com/?lang=es)** · [Licencia MIT](LICENSE)
 
 ![Pantalla principal de DoYourStuff con tareas agrupadas y sus cronómetros](docs/screenshot.es.png)
 
@@ -45,7 +45,7 @@ Una single-page app estática en HTML, CSS y JavaScript puros, sin framework ni 
 python3 -m http.server 8080
 ```
 
-Luego abre `http://localhost:8080`. La app abre en español de forma predeterminada; usa el selector ES/EN o el parámetro `lang` para cambiarlo.
+Luego abre `http://localhost:8080/?lang=es`. La app abre en inglés de forma predeterminada; usa el selector ES/EN o el parámetro `lang` para cambiarlo.
 
 Usa un servidor HTTP en lugar de abrir `index.html` directamente, para que `localStorage` se comporte de forma consistente.
 

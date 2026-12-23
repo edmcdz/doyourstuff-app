@@ -61,6 +61,7 @@ const LANGS = {
     'lbl-edit-time-cancel': 'Cancelar',
     'tooltip-edit-time': 'Editar tiempo registrado',
     // Clear day
+    'lbl-edit-time-error': 'Formato inválido. Usa HH:MM:SS',
     'lbl-clear-day-btn': 'Borrar día',
     'lbl-clear-day-title': '¿Borrar todos los datos de hoy?',
     'lbl-clear-day-sub': 'Esta acción no se puede deshacer',
@@ -226,6 +227,7 @@ const LANGS = {
     'lbl-edit-time-cancel': 'Cancel',
     'tooltip-edit-time': 'Edit recorded time',
     // Clear day
+    'lbl-edit-time-error': 'Invalid format. Use HH:MM:SS',
     'lbl-clear-day-btn': 'Clear day',
     'lbl-clear-day-title': 'Clear all data for today?',
     'lbl-clear-day-sub': 'This action cannot be undone',
@@ -370,7 +372,7 @@ function hydrateIcons(root) {
   (root || document).querySelectorAll('.ico[data-icon]').forEach(el => { if (!el.firstChild) el.innerHTML = ic(el.dataset.icon); });
 }
 
-let currentLang = localStorage.getItem('dys_lang') || 'es';
+let currentLang = localStorage.getItem('dys_lang') || 'en';
 function t(k) { return LANGS[currentLang][k] ?? LANGS.es[k] ?? k; }
 function tSt(s) { return LANGS[currentLang].statusLabel[s] || s; }
 function setLang(lang) { currentLang = lang; localStorage.setItem('dys_lang', lang); applyLang(); render(); }
@@ -393,7 +395,7 @@ function applyLang() {
     'lbl-about-title', 'lbl-about-sub', 'lbl-about-close',
     'lbl-privacy-title', 'lbl-privacy-sub', 'lbl-privacy-close',
     'lbl-group-title', 'lbl-group-sub', 'lbl-group-create', 'lbl-group-remove', 'lbl-group-cancel',
-    'lbl-edit-time-title', 'lbl-edit-time-sub', 'lbl-edit-time-save', 'lbl-edit-time-cancel',
+    'lbl-edit-time-title', 'lbl-edit-time-sub', 'lbl-edit-time-save', 'lbl-edit-time-cancel', 'lbl-edit-time-error',
     'lbl-clear-day-title', 'lbl-clear-day-sub', 'lbl-clear-day-yes', 'lbl-clear-day-no'
   ];
   ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(id); });
@@ -562,7 +564,7 @@ function openEditTimeModal(id) {
   // Pre-fill with current elapsed time
   const currentMs = getElapsed(tk);
   document.getElementById('editTimeInput').value = formatTimeFull(currentMs);
-  document.getElementById('editTimeError').style.display = 'none';
+  document.getElementById('lbl-edit-time-error').style.display = 'none';
   openModal('editTimeOverlay');
   setTimeout(() => {
     const inp = document.getElementById('editTimeInput');
@@ -574,7 +576,7 @@ function saveEditTime() {
   if (!inp) return;
   const ms = parseTimeInput(inp.value);
   if (ms === null || ms < 0) {
-    document.getElementById('editTimeError').style.display = 'block';
+    document.getElementById('lbl-edit-time-error').style.display = 'block';
     inp.focus();
     return;
   }
