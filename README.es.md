@@ -34,7 +34,7 @@ Una single-page app estática en HTML, CSS y JavaScript puros, sin framework ni 
 | `styles.css` | Diseño visual, layout responsivo y temas |
 | `app.js` | Estado, cronómetros, grupos, i18n, almacenamiento, exportación a PDF y eventos |
 | `images/` | Ícono de la app y miniatura para redes sociales |
-| `_redirects` | Reglas de rutas para la SPA (Cloudflare Pages / Netlify) |
+| `_redirects` | Reglas de rutas para la SPA (Cloudflare Pages) |
 | `sitemap.xml` | Sitemap bilingüe |
 
 ---
