@@ -35,6 +35,7 @@ A static single-page app in plain HTML, CSS and JavaScript, with no framework an
 | `app.js` | State, timers, groups, i18n, storage, PDF export and events |
 | `images/` | App icon and social sharing thumbnail |
 | `_redirects` | SPA routing rules (Cloudflare Pages / Netlify) |
+| `_headers` | Security headers, including the Content-Security-Policy (Cloudflare Pages / Netlify) |
 | `sitemap.xml` | Bilingual sitemap |
 
 ---
