@@ -44,7 +44,7 @@ const LANGS = {
     'lbl-about-sub': 'DoYourStuff.com',
     'lbl-about-close': 'Cerrar',
     'lbl-privacy-title': 'Aviso de Privacidad',
-    'lbl-privacy-sub': 'Última actualización: 4 de marzo de 2026',
+    'lbl-privacy-sub': 'Última actualización: 23 de diciembre de 2026',
     'lbl-privacy-close': 'Cerrar',
     'lbl-group-title': 'Asignar grupo',
     'lbl-group-sub': 'Selecciona un grupo o crea uno nuevo',
@@ -141,7 +141,7 @@ const LANGS = {
       <h3>Responsable</h3>
       <p>DoYourStuff.com. Contacto: <a href="mailto:hola@doyourstuff.com">hola@doyourstuff.com</a></p>
       <h3>Datos que recopilamos</h3>
-      <p><strong>Ninguno.</strong> DoYourStuff no recopila, almacena ni transmite ningún dato personal a servidores propios. No hay cuentas de usuario, no hay analíticas propias y no se vende información a terceros.</p>
+      <p><strong>Ninguno.</strong> DoYourStuff no recopila, almacena ni transmite ningún dato personal a servidores propios. No hay cuentas de usuario y no se vende información a terceros. Solo medimos estadísticas generales de visitas, como se explica más abajo.</p>
       <h3>Almacenamiento local</h3>
       <p>La aplicación utiliza <code>localStorage</code> del navegador para guardar tus datos exclusivamente en tu dispositivo:</p>
       <div class="cookie-row">
@@ -164,6 +164,9 @@ const LANGS = {
         <span class="cookie-tag">_cfuvid</span>
       </div>
       <p>Estas cookies son gestionadas exclusivamente por Cloudflare con fines de seguridad y caché. DoYourStuff no tiene acceso a ellas. Ver <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidad de Cloudflare</a>.</p>
+      <h3>Estadísticas de uso</h3>
+      <p>Usamos <strong>Cloudflare Web Analytics</strong> para saber cuántas visitas recibe el sitio y qué tan rápido carga. Mide las páginas vistas, el sitio desde el que llegas, el país, el tipo de dispositivo, el navegador, el sistema operativo y los tiempos de carga.</p>
+      <p>Según Cloudflare, este servicio no recopila ni usa datos personales de los visitantes. Tus tareas, grupos e historial no se incluyen en estas estadísticas. Más información en la <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener">documentación de Cloudflare Web Analytics</a>.</p>
       <h3>Cambios a este aviso</h3>
       <p>Cualquier actualización se reflejará en esta página con la fecha correspondiente.</p>
     `
@@ -210,7 +213,7 @@ const LANGS = {
     'lbl-about-sub': 'DoYourStuff.com',
     'lbl-about-close': 'Close',
     'lbl-privacy-title': 'Privacy Policy',
-    'lbl-privacy-sub': 'Last updated: March 4, 2026',
+    'lbl-privacy-sub': 'Last updated: December 23, 2026',
     'lbl-privacy-close': 'Close',
     'lbl-group-title': 'Assign group',
     'lbl-group-sub': 'Select a group or create a new one',
@@ -307,7 +310,7 @@ const LANGS = {
       <h3>Data Controller</h3>
       <p>DoYourStuff.com. Contact: <a href="mailto:hello@doyourstuff.com">hello@doyourstuff.com</a></p>
       <h3>Data we collect</h3>
-      <p><strong>None.</strong> DoYourStuff does not collect, store, or transmit any personal data to its own servers. There are no user accounts, no proprietary analytics, and no data sold to third parties.</p>
+      <p><strong>None.</strong> DoYourStuff does not collect, store, or transmit any personal data to its own servers. There are no user accounts, and no data is sold to third parties. We only measure general visit statistics, as explained below.</p>
       <h3>Local storage</h3>
       <p>The application uses your browser's <code>localStorage</code> to store data exclusively on your device:</p>
       <div class="cookie-row">
@@ -330,6 +333,9 @@ const LANGS = {
         <span class="cookie-tag">_cfuvid</span>
       </div>
       <p>These cookies are managed exclusively by Cloudflare for security and caching purposes. DoYourStuff has no access to them. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's Privacy Policy</a>.</p>
+      <h3>Usage statistics</h3>
+      <p>We use <strong>Cloudflare Web Analytics</strong> to see how many visits the site gets and how fast it loads. It measures page views, the site you came from, country, device type, browser, operating system and loading times.</p>
+      <p>According to Cloudflare, this service does not collect or use visitors' personal data. Your tasks, groups and history are not included in these statistics. Learn more in the <a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener">Cloudflare Web Analytics documentation</a>.</p>
       <h3>Changes to this policy</h3>
       <p>Any updates will be reflected on this page with the corresponding date.</p>
     `
