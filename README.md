@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md)
 
-A minimalist daily task tracker with a timer on every task, groups, permanent history and PDF reports. No accounts, no backend, no data in the cloud.
+A minimalist daily task tracker with a timer on every task, groups, permanent history and PDF reports. No accounts, no backend, no data in the cloud. In development since 2025.
 
 **[Live site → doyourstuff.com](https://doyourstuff.com/?lang=en)** · [MIT License](LICENSE)
 

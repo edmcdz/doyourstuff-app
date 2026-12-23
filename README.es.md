@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos, historial permanente y reportes en PDF. Sin cuentas, sin backend, sin datos en la nube.
+Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos, historial permanente y reportes en PDF. Sin cuentas, sin backend, sin datos en la nube. En desarrollo desde 2025.
 
 **[Ver en vivo → doyourstuff.com](https://doyourstuff.com/?lang=es)** · [Licencia MIT](LICENSE)
 
