@@ -44,7 +44,7 @@ const LANGS = {
     'lbl-about-sub': 'DoYourStuff.com',
     'lbl-about-close': 'Cerrar',
     'lbl-privacy-title': 'Aviso de Privacidad',
-    'lbl-privacy-sub': 'Última actualización: 4 de marzo de 2026',
+    'lbl-privacy-sub': 'Última actualización: 23 de diciembre de 2026',
     'lbl-privacy-close': 'Cerrar',
     'lbl-group-title': 'Asignar grupo',
     'lbl-group-sub': 'Selecciona un grupo o crea uno nuevo',
@@ -147,12 +147,14 @@ const LANGS = {
       <div class="cookie-row">
         <span class="cookie-tag">dys_today_v4</span>
         <span class="cookie-tag">dys_history_v4</span>
+        <span class="cookie-tag">dys_default_group</span>
         <span class="cookie-tag">dys_lang</span>
         <span class="cookie-tag">dys_theme</span>
       </div>
       <ul>
         <li><strong>dys_today_v4:</strong> Tareas del día actual (título, estado, tiempo acumulado, grupos).</li>
         <li><strong>dys_history_v4:</strong> Historial de días anteriores. Se conserva indefinidamente hasta que el usuario lo borre desde Reportes.</li>
+        <li><strong>dys_default_group:</strong> Identificador del grupo de tareas predeterminado.</li>
         <li><strong>dys_lang / dys_theme:</strong> Preferencias de idioma y tema visual.</li>
       </ul>
       <p>Ninguno de estos datos sale de tu dispositivo ni es accesible por terceros.</p>
@@ -164,6 +166,12 @@ const LANGS = {
         <span class="cookie-tag">_cfuvid</span>
       </div>
       <p>Estas cookies son gestionadas exclusivamente por Cloudflare con fines de seguridad y caché. DoYourStuff no tiene acceso a ellas. Ver <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidad de Cloudflare</a>.</p>
+      <h3>Recursos externos</h3>
+      <p>Al abrir el sitio, tu navegador descarga recursos de estos servicios, que reciben tu dirección IP y datos técnicos del navegador. Nunca reciben tus tareas ni tu historial:</p>
+      <ul>
+        <li><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com): Tipografías del sitio. Ver <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a>.</li>
+        <li><strong>cdnjs</strong> (cdnjs.cloudflare.com, operado por Cloudflare): Librería jsPDF para generar los reportes. El PDF se crea en tu dispositivo.</li>
+      </ul>
       <h3>Cambios a este aviso</h3>
       <p>Cualquier actualización se reflejará en esta página con la fecha correspondiente.</p>
     `
@@ -210,7 +218,7 @@ const LANGS = {
     'lbl-about-sub': 'DoYourStuff.com',
     'lbl-about-close': 'Close',
     'lbl-privacy-title': 'Privacy Policy',
-    'lbl-privacy-sub': 'Last updated: March 4, 2026',
+    'lbl-privacy-sub': 'Last updated: December 23, 2026',
     'lbl-privacy-close': 'Close',
     'lbl-group-title': 'Assign group',
     'lbl-group-sub': 'Select a group or create a new one',
@@ -313,12 +321,14 @@ const LANGS = {
       <div class="cookie-row">
         <span class="cookie-tag">dys_today_v4</span>
         <span class="cookie-tag">dys_history_v4</span>
+        <span class="cookie-tag">dys_default_group</span>
         <span class="cookie-tag">dys_lang</span>
         <span class="cookie-tag">dys_theme</span>
       </div>
       <ul>
         <li><strong>dys_today_v4:</strong> Today's tasks (title, status, elapsed time, groups).</li>
         <li><strong>dys_history_v4:</strong> History of past days. Kept indefinitely until the user clears it from Reports.</li>
+        <li><strong>dys_default_group:</strong> Identifier of the default task group.</li>
         <li><strong>dys_lang / dys_theme:</strong> Language and theme preferences.</li>
       </ul>
       <p>None of this data leaves your device or is accessible by third parties.</p>
@@ -330,6 +340,12 @@ const LANGS = {
         <span class="cookie-tag">_cfuvid</span>
       </div>
       <p>These cookies are managed exclusively by Cloudflare for security and caching purposes. DoYourStuff has no access to them. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's Privacy Policy</a>.</p>
+      <h3>External resources</h3>
+      <p>When you open the site, your browser downloads resources from these services, which receive your IP address and technical browser data. They never receive your tasks or history:</p>
+      <ul>
+        <li><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com): The site's typefaces. See <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+        <li><strong>cdnjs</strong> (cdnjs.cloudflare.com, operated by Cloudflare): The jsPDF library used to generate reports. The PDF is created on your device.</li>
+      </ul>
       <h3>Changes to this policy</h3>
       <p>Any updates will be reflected on this page with the corresponding date.</p>
     `
