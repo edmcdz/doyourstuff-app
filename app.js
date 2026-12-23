@@ -1031,7 +1031,7 @@ document.getElementById('editTimeInput').addEventListener('keydown', handleEditT
 backdropClose('editTimeOverlay');
 
 // ── MIGRATION: dys_v3 cookie → localStorage (dys_today_v4)
-// TODO: eliminar esta función cuando la base de usuarios haya migrado (~3 meses)
+// TODO: remove this function once existing users have migrated (~3 months)
 function migrateLegacyCookie() {
   const CK = 'dys_v3';
   const match = document.cookie.split('; ').find(r => r.startsWith(CK + '='));
