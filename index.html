@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="DoYourStuff">
+  <meta name="application-name" content="DoYourStuff">
+  <title>DoYourStuff — Organiza tu día, tarea a tarea</title>
+  <meta name="description" content="Rastreador de tareas diario con cronómetros integrados. Añade tareas, mide tu tiempo y termina el día con un reporte en PDF. Sin cuentas, sin complicaciones.">
+  <meta name="keywords" content="rastreador de tareas, task tracker, time tracker, cronómetro, productividad, tareas diarias, reporte PDF, seguimiento de tiempo">
+  <meta name="author" content="DoYourStuff">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7fb">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17">
+  <link rel="canonical" href="https://doyourstuff.com/">
+  <link rel="alternate" hreflang="es" href="https://doyourstuff.com/">
+  <link rel="alternate" hreflang="en" href="https://doyourstuff.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://doyourstuff.com/">
+  <meta property="og:site_name" content="DoYourStuff">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://doyourstuff.com/">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="DoYourStuff — Organiza tu día, tarea a tarea">
+  <meta property="og:description" content="Rastreador de tareas con cronómetros integrados. Mide tu tiempo, termina el día con un reporte PDF. Sin cuentas.">
+  <meta property="og:image" content="/images/thumbnail.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DoYourStuff — Organiza tu día, tarea a tarea">
+  <meta name="twitter:description" content="Rastreador de tareas con cronómetros. Reporte PDF al final del día. Gratis, sin cuenta.">
+  <link rel="apple-touch-icon" href="/images/icon.png">
+  <link rel="icon" type="image/png" href="/images/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <line x1="7" y1="5" x2="25" y2="5" stroke="#1a5fa8" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="7" y1="27" x2="25" y2="27" stroke="#1a5fa8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M9 5 Q9 15 16 17 Q23 19 23 27" stroke="#2d7dd2" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M23 5 Q23 15 16 17 Q9 19 9 27" stroke="#1a5fa8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <ellipse cx="16" cy="17" rx="3.5" ry="2" fill="#2d7dd2"/>
+        <circle cx="16" cy="23.5" r="2.5" fill="#1a5fa8"/>
+      </svg>
+      <div class="logo-name">Do<span>Your</span>Stuff</div>
+    </div>
+    <div class="header-right">
+      <div class="header-datetime">
+        <div class="header-date" id="headerDate"></div>
+        <div class="header-clock" id="headerClock">00:00:00</div>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" id="langEs" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ADD TASK -->
+    <div class="add-task-section">
+      <div class="section-label" id="lbl-new-task">// nueva tarea</div>
+      <div class="add-task-form">
+        <span class="add-task-icon ico" data-icon="spark" aria-hidden="true"></span>
+        <input type="text" class="task-input" id="taskInput" maxlength="80">
+        <button class="add-btn" id="addBtn"><span class="ico" data-icon="plus"></span><span id="lbl-add">Agregar</span></button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stat-item stat--total">
+        <div class="stat-icon ico" data-icon="list"></div>
+        <div class="stat-label" id="lbl-total">Total tareas</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-item stat--running">
+        <div class="stat-icon ico" data-icon="play"></div>
+        <div class="stat-label" id="lbl-running">En progreso</div>
+        <div class="stat-value" id="statRunning">0</div>
+      </div>
+      <div class="stat-item stat--done">
+        <div class="stat-icon ico" data-icon="check"></div>
+        <div class="stat-label" id="lbl-done">Completadas</div>
+        <div class="stat-value" id="statDone">0</div>
+      </div>
+      <div class="stat-item stat--time">
+        <div class="stat-icon ico" data-icon="clock"></div>
+        <div class="stat-label" id="lbl-time">Tiempo total</div>
+        <div class="stat-value" id="statTime">00:00</div>
+        <div class="stat-sub" id="lbl-today">hoy</div>
+      </div>
+    </div>
+
+    <!-- TASKS LIST -->
+    <div class="tasks-list" id="tasksList"></div>
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <div class="end-day-section">
+   <div class="dock">
+    <div class="end-day-info">
+      <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+      <div class="end-day-label" id="lbl-accumulated">// tiempo acumulado hoy</div>
+      <div class="end-day-total" id="endDayTotal">00:00:00</div>
+    </div>
+    <div class="footer-links">
+      <button class="footer-link-btn" id="aboutBtn"><span id="lbl-about-btn">Acerca de</span></button>
+      <button class="footer-link-btn" id="privacyBtn"><span id="lbl-privacy-btn">Privacidad</span></button>
+    </div>
+    <button class="end-day-btn" id="reportsBtn">
+      <span class="ico" data-icon="chart"></span><span id="lbl-reports-btn">Reportes</span>
+    </button>
+   </div>
+  </div>
+
+
+  <!-- ══════════════════ MODALS ══════════════════ -->
+
+  <!-- ASSIGN GROUP MODAL -->
+  <div class="modal-overlay" id="groupOverlay">
+    <div class="modal group-modal">
+      <div class="modal-title" id="lbl-group-title">Asignar grupo</div>
+      <div class="modal-subtitle" id="lbl-group-sub">Selecciona o crea un grupo</div>
+      <div id="groupExistingList" class="group-existing-list"></div>
+      <div class="group-new-row">
+        <input type="text" class="group-input" id="groupNameInput" maxlength="40">
+        <button class="modal-btn primary group-create-btn" id="groupCreateBtn"><span id="lbl-group-create">Crear</span></button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn danger" id="groupRemoveBtn"><span id="lbl-group-remove">Sin grupo</span></button>
+        <button class="modal-btn" id="groupCancelBtn"><span id="lbl-group-cancel">Cancelar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORTS MODAL -->
+  <div class="modal-overlay" id="reportsOverlay">
+    <div class="modal reports-modal">
+      <div class="modal-title" id="lbl-reports-title">Reportes</div>
+      <div class="modal-subtitle" id="lbl-reports-sub">Historial de días</div>
+
+      <!-- Today summary -->
+      <div class="report-today-header">
+        <span class="report-today-label" id="lbl-today-report">Hoy</span>
+        <span class="report-today-date" id="reportTodayDate"></span>
+        <span class="report-today-time" id="reportTodayTime"></span>
+        <div class="report-today-actions">
+          <button class="report-action-btn danger" id="reportTodayClearBtn">Borrar día</button>
+          <button class="report-action-btn primary" id="reportTodayPdfBtn"><span class="ico" data-icon="download"></span>PDF</button>
+        </div>
+      </div>
+      <div id="reportTodayTasks"></div>
+
+      <!-- History -->
+      <div id="reportHistory"></div>
+
+      <!-- Clear all history -->
+      <div class="report-bottom-actions">
+        <button class="modal-btn danger" id="reportsClearHistoryBtn"><span id="lbl-clear-history">Borrar historial</span></button>
+        <button class="modal-btn primary" id="reportsCloseBtn"><span id="lbl-reports-close">Cerrar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW DAY REPORT MODAL -->
+  <div class="modal-overlay" id="dayReportOverlay">
+    <div class="modal">
+      <div class="modal-title" id="dayReportTitle"></div>
+      <div class="modal-subtitle" id="dayReportSubtitle"></div>
+      <div id="dayReportContent"></div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="dayReportDownloadBtn"><span class="ico" data-icon="download"></span><span id="lbl-day-report-download">Descargar PDF</span></button>
+        <button class="modal-btn" id="dayReportCloseBtn"><span id="lbl-day-report-close">Cerrar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE TASK MODAL -->
+  <div class="modal-overlay" id="confirmDeleteOverlay">
+    <div class="modal confirm-modal">
+      <span class="confirm-icon confirm-icon--danger ico" data-icon="trash"></span>
+      <div class="modal-title" id="lbl-confirm-title">¿Eliminar tarea?</div>
+      <div class="modal-subtitle" id="lbl-confirm-sub">Esta acción no se puede deshacer</div>
+      <div class="modal-body">
+        <p id="confirmTaskName" class="confirm-task-name"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn danger" id="confirmDeleteYes"><span id="lbl-confirm-yes">Sí, eliminar</span></button>
+        <button class="modal-btn primary" id="confirmDeleteNo"><span id="lbl-confirm-no">Cancelar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM CLEAR HISTORY -->
+  <div class="modal-overlay" id="confirmClearHistoryOverlay">
+    <div class="modal confirm-modal">
+      <span class="confirm-icon confirm-icon--danger ico" data-icon="alert"></span>
+      <div class="modal-title" id="lbl-clear-history-title">¿Borrar historial?</div>
+      <div class="modal-subtitle" id="lbl-clear-history-sub">Se eliminarán todos los reportes guardados</div>
+      <div class="modal-actions">
+        <button class="modal-btn danger" id="confirmClearHistoryYes"><span id="lbl-clear-history-yes">Sí, borrar todo</span></button>
+        <button class="modal-btn primary" id="confirmClearHistoryNo"><span id="lbl-clear-history-no">Cancelar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM CLEAR TODAY MODAL — NEW -->
+  <div class="modal-overlay" id="confirmClearTodayOverlay">
+    <div class="modal confirm-modal confirm-modal--wide">
+      <span class="confirm-icon confirm-icon--danger ico" data-icon="trash"></span>
+      <div class="modal-title" id="lbl-clear-day-title">¿Borrar todos los datos de hoy?</div>
+      <div class="modal-subtitle" id="lbl-clear-day-sub">Esta acción no se puede deshacer</div>
+      <div class="modal-body">
+        <p id="lbl-clear-day-body"></p>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn danger" id="confirmClearTodayYes"><span id="lbl-clear-day-yes">Sí, borrar todo</span></button>
+        <button class="modal-btn primary" id="confirmClearTodayNo"><span id="lbl-clear-day-no">Cancelar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT TIME MODAL — NEW -->
+  <div class="modal-overlay" id="editTimeOverlay">
+    <div class="modal confirm-modal edit-time-modal">
+      <span class="confirm-icon ico" data-icon="clock"></span>
+      <div class="modal-title" id="lbl-edit-time-title">Editar tiempo</div>
+      <div class="modal-subtitle" id="lbl-edit-time-sub">Ingresa el tiempo en formato HH:MM:SS</div>
+      <div class="edit-time-form">
+        <input
+          type="text"
+          class="edit-time-input"
+          id="editTimeInput"
+          maxlength="8"
+          placeholder="00:00:00"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <div class="edit-time-error" id="editTimeError">Formato inválido. Usa HH:MM:SS</div>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="editTimeSaveBtn"><span id="lbl-edit-time-save">Guardar</span></button>
+        <button class="modal-btn" id="editTimeCancelBtn"><span id="lbl-edit-time-cancel">Cancelar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW DAY MODAL -->
+  <div class="modal-overlay" id="newDayOverlay">
+    <div class="modal newday-modal">
+      <span class="day-icon ico" data-icon="sunrise"></span>
+      <div class="modal-title" id="lbl-newday-title">Nuevo día detectado</div>
+      <div class="modal-subtitle" id="newDaySubtitle"></div>
+      <p class="modal-body" id="lbl-newday-body" style="margin-bottom:16px;text-align:center;"></p>
+      <!-- Step 1: clear or carry over -->
+      <div id="newDayStep1">
+        <div class="modal-actions" style="flex-direction:column;">
+          <button class="modal-btn danger" id="newDayFreshBtn"><span class="ico" data-icon="calendar"></span><span id="lbl-fresh">Limpiar y empezar nuevo día</span></button>
+          <button class="modal-btn primary" id="newDayCarryBtn"><span class="ico" data-icon="undo"></span><span id="lbl-carry">Pasar tareas al nuevo día</span></button>
+        </div>
+      </div>
+      <!-- Step 2: keep times or reset (shown after carry) -->
+      <div id="newDayStep2" style="display:none;">
+        <p class="modal-body" id="lbl-newday-body2" style="text-align:center;margin-bottom:16px;"></p>
+        <div class="modal-actions" style="flex-direction:column;">
+          <button class="modal-btn primary" id="newDayKeepTimesBtn"><span class="ico" data-icon="clock"></span><span id="lbl-keep-times">Conservar tiempos</span></button>
+          <button class="modal-btn" id="newDayResetTimesBtn"><span class="ico" data-icon="reset"></span><span id="lbl-reset-times">Empezar tiempos desde cero</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT MODAL -->
+  <div class="modal-overlay" id="aboutOverlay">
+    <div class="modal modal--reading">
+      <div class="modal-title" id="lbl-about-title">Acerca de</div>
+      <div class="modal-subtitle" id="lbl-about-sub">DoYourStuff.com</div>
+      <div class="modal-body" id="about-body"></div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="aboutCloseBtn"><span id="lbl-about-close">Cerrar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal-overlay" id="privacyOverlay">
+    <div class="modal modal--reading">
+      <div class="modal-title" id="lbl-privacy-title">Aviso de Privacidad</div>
+      <div class="modal-subtitle" id="lbl-privacy-sub">Última actualización: 2026</div>
+      <div class="modal-body" id="privacy-body"></div>
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="privacyCloseBtn"><span id="lbl-privacy-close">Cerrar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
