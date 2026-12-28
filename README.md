@@ -134,6 +134,12 @@ Your tasks and history never leave your browser. There are no accounts and no da
 
 ---
 
+## Contributing
+
+Questions, bugs and ideas go in [Issues](https://github.com/edmcdz/doyourstuff-app/issues). Forks and pull requests are welcome.
+
+---
+
 ## License
 
 Released under the [MIT License](LICENSE) © Edgar M. ([@edmcdz](https://github.com/edmcdz)).

@@ -149,12 +149,12 @@ const LANGS = {
       <p>Una vez instalada, la app abre en pantalla completa sin barra del navegador y funciona sin conexión.</p>
       <h3>Privacidad</h3>
       <p>No recopilamos ningún dato personal. Todo se guarda localmente en tu navegador mediante <code>localStorage</code>. Consulta nuestro <a href="#" onclick="closeModal('aboutOverlay');openModal('privacyOverlay');return false;">Aviso de Privacidad</a> para más detalles.</p>
-      <h3>Contacto</h3>
-      <p>¿Tienes sugerencias, dudas o comentarios? Escríbenos a <a href="mailto:hola@doyourstuff.com">hola@doyourstuff.com</a> y te respondemos a la brevedad.</p>
+      <h3>Contacto y código</h3>
+      <p>DoYourStuff es de código abierto. Para dudas, sugerencias o errores, abre un issue en <a href="https://github.com/edmcdz/doyourstuff-app/issues" target="_blank" rel="noopener">GitHub</a>. También puedes hacer un fork o proponer cambios: <a href="https://github.com/edmcdz/doyourstuff-app" target="_blank" rel="noopener">github.com/edmcdz/doyourstuff-app</a>.</p>
     `,
     privacyHtml: `
       <h3>Responsable</h3>
-      <p>DoYourStuff.com. Contacto: <a href="mailto:hola@doyourstuff.com">hola@doyourstuff.com</a></p>
+      <p>DoYourStuff.com. Contacto: <a href="https://github.com/edmcdz/doyourstuff-app" target="_blank" rel="noopener">github.com/edmcdz/doyourstuff-app</a></p>
       <h3>Datos que recopilamos</h3>
       <p><strong>Ninguno.</strong> DoYourStuff no recopila, almacena ni transmite ningún dato personal a servidores propios. No hay cuentas de usuario, solo se miden visitas de forma agregada con Cloudflare Web Analytics (ver abajo) y no se vende información a terceros.</p>
       <h3>Almacenamiento local</h3>
@@ -338,12 +338,12 @@ const LANGS = {
       <p>Once installed, the app opens full-screen without the browser bar and works offline.</p>
       <h3>Privacy</h3>
       <p>We collect no personal data. Everything is saved locally in your browser via <code>localStorage</code>. See our <a href="#" onclick="closeModal('aboutOverlay');openModal('privacyOverlay');return false;">Privacy Policy</a> for details.</p>
-      <h3>Contact</h3>
-      <p>Questions, suggestions, or feedback? Reach us at <a href="mailto:hello@doyourstuff.com">hello@doyourstuff.com</a> — we'd love to hear from you.</p>
+      <h3>Contact and code</h3>
+      <p>DoYourStuff is open source. For questions, suggestions or bugs, open an issue on <a href="https://github.com/edmcdz/doyourstuff-app/issues" target="_blank" rel="noopener">GitHub</a>. You’re also welcome to fork it or propose changes: <a href="https://github.com/edmcdz/doyourstuff-app" target="_blank" rel="noopener">github.com/edmcdz/doyourstuff-app</a>.</p>
     `,
     privacyHtml: `
       <h3>Data Controller</h3>
-      <p>DoYourStuff.com. Contact: <a href="mailto:hello@doyourstuff.com">hello@doyourstuff.com</a></p>
+      <p>DoYourStuff.com. Contact: <a href="https://github.com/edmcdz/doyourstuff-app" target="_blank" rel="noopener">github.com/edmcdz/doyourstuff-app</a></p>
       <h3>Data we collect</h3>
       <p><strong>None.</strong> DoYourStuff does not collect, store, or transmit any personal data to its own servers. There are no user accounts, visits are only measured in aggregate with Cloudflare Web Analytics (see below), and no data is sold to third parties.</p>
       <h3>Local storage</h3>
