@@ -134,6 +134,12 @@ Tus tareas y tu historial nunca salen de tu navegador. No hay cuentas ni base de
 
 ---
 
+## Contribuir
+
+Las dudas, errores e ideas van en [Issues](https://github.com/edmcdz/doyourstuff-app/issues). Los forks y pull requests son bienvenidos.
+
+---
+
 ## Licencia
 
 Publicado bajo la [licencia MIT](LICENSE) © Edgar M. ([@edmcdz](https://github.com/edmcdz)).
