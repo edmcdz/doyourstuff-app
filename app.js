@@ -6,20 +6,18 @@ const LANGS = {
     htmlLang: 'es',
     title: 'DoYourStuff — Organiza tu día, tarea a tarea',
     metaDesc: 'Rastreador de tareas diario con cronómetros integrados. Añade tareas, mide tu tiempo y termina el día con un reporte en PDF. Sin cuentas, sin complicaciones.',
-    'lbl-new-task': '// nueva tarea',
+    'lbl-new-task': 'Nueva tarea',
     'lbl-add': 'Agregar',
     'task-placeholder': '¿Qué vas a hacer hoy?',
-    'lbl-total': 'Total tareas',
-    'lbl-running': 'En progreso',
-    'lbl-done': 'Completadas',
-    'lbl-time': 'Tiempo total',
-    'lbl-today': 'hoy',
-    'lbl-accumulated': '// tiempo acumulado hoy',
+    'lbl-total': 'tareas',
+    'lbl-running': 'en progreso',
+    'lbl-done': 'terminadas',
+    'lbl-accumulated': 'Tiempo registrado hoy',
     'lbl-reports-btn': 'Reportes',
     'lbl-about-btn': 'Acerca de',
     'lbl-privacy-btn': 'Privacidad',
     'lbl-reports-title': 'Reportes',
-    'lbl-reports-sub': 'Historial de días',
+    'lbl-reports-sub': 'Tu día, tu semana, tu historial',
     'lbl-today-report': 'Hoy',
     'lbl-clear-history': 'Borrar historial',
     'lbl-reports-close': 'Cerrar',
@@ -29,13 +27,9 @@ const LANGS = {
     'lbl-clear-history-no': 'Cancelar',
     'lbl-day-report-download': 'Descargar PDF',
     'lbl-day-report-close': 'Cerrar',
-    'lbl-confirm-title': '¿Eliminar tarea?',
-    'lbl-confirm-sub': 'Esta acción no se puede deshacer',
-    'lbl-confirm-yes': 'Sí, eliminar',
-    'lbl-confirm-no': 'Cancelar',
-    'lbl-newday-title': 'Nuevo día',
-    'lbl-newday-body': 'Tienes tareas del día anterior. ¿Qué deseas hacer?',
-    'lbl-newday-body2': '¿Deseas conservar los tiempos acumulados o empezar desde cero?',
+    'lbl-newday-title': 'Nuevo día. ¿Qué sigue?',
+    'lbl-newday-body': 'El día anterior ya está guardado en tu historial. ¿Qué hacemos con sus tareas?',
+    'lbl-newday-body2': '¿Conservas el tiempo acumulado o empiezas desde cero? El tiempo de días anteriores no se suma al total de hoy.',
     'lbl-fresh': 'Limpiar y empezar nuevo día',
     'lbl-carry': 'Pasar tareas al nuevo día',
     'lbl-keep-times': 'Conservar tiempos',
@@ -44,7 +38,7 @@ const LANGS = {
     'lbl-about-sub': 'DoYourStuff.com',
     'lbl-about-close': 'Cerrar',
     'lbl-privacy-title': 'Aviso de Privacidad',
-    'lbl-privacy-sub': 'Última actualización: 23 de diciembre de 2026',
+    'lbl-privacy-sub': 'Última actualización: 28 de diciembre de 2026',
     'lbl-privacy-close': 'Cerrar',
     'lbl-group-title': 'Asignar grupo',
     'lbl-group-sub': 'Selecciona un grupo o crea uno nuevo',
@@ -52,7 +46,6 @@ const LANGS = {
     'lbl-group-create': 'Crear',
     'lbl-group-remove': 'Sin grupo',
     'lbl-group-cancel': 'Cancelar',
-    'lbl-group-rename': 'Renombrar grupo',
     'lbl-no-group': 'Sin grupo',
     // Edit time
     'lbl-edit-time-title': 'Editar tiempo',
@@ -68,22 +61,12 @@ const LANGS = {
     'lbl-clear-day-yes': 'Sí, borrar todo',
     'lbl-clear-day-no': 'Cancelar',
     'lbl-clear-day-body': 'Si borras los datos de hoy, no quedará ningún registro en tu historial. No podrás recuperar las tareas ni los tiempos.\n\nSi prefieres no perder nada, cierra esto y regresa mañana — al abrir la app en un nuevo día podrás empezar desde cero o continuar con tus tareas actuales, y todo quedará guardado automáticamente.',
-    statusLabel: { idle: 'ESPERANDO', running: 'EN PROGRESO', paused: 'PAUSADA', done: 'TERMINADA' },
-    'empty-tasks': 'Sin tareas. Agrega una arriba.',
-    'no-tasks': 'SIN TAREAS REGISTRADAS',
+    statusLabel: { idle: 'Por empezar', running: 'En progreso', paused: 'En pausa', done: 'Terminada' },
+    'empty-tasks': 'Escribe la primera tarea del día, dale play y ponte a ello. El reloj corre por tu cuenta.',
+    'no-tasks': 'Sin tareas registradas',
     'no-history': 'Sin días previos registrados.',
-    'pdf-daily-label': 'REPORTE DIARIO',
-    'pdf-task-detail': '// DETALLE DE TAREAS',
-    'pdf-total-row': 'TIEMPO TOTAL DEL DÍA',
-    'pdf-generated': 'Generado',
-    'pdf-task-col': 'TAREA',
-    'pdf-status-col': 'ESTADO',
-    'pdf-time-col': 'TIEMPO',
-    'pdf-stats': ['TOTAL TAREAS', 'COMPLETADAS', 'EN PROGRESO', 'TIEMPO TOTAL'],
-    'pdf-no-tasks': 'SIN TAREAS REGISTRADAS',
-    'title-base': 'DoYourStuff',
-    'title-with-running': '▶ DoYourStuff',
-    'title-with-paused': '⏸ DoYourStuff',
+    'pdf-daily-label': 'Reporte diario',
+    'pdf-total-row': 'Tiempo total del día',
     'tooltip-group': 'Asignar a un grupo',
     'tooltip-up': 'Subir tarea',
     'tooltip-down': 'Bajar tarea',
@@ -106,23 +89,55 @@ const LANGS = {
     'tooltip-rename-group': 'Renombrar grupo',
     'tooltip-move-up': 'Mover grupo arriba',
     'tooltip-move-down': 'Mover grupo abajo',
-    'beforeunload': 'Tienes un cronómetro activo. Si cierras se pausará el conteo. ¿Deseas salir?',
     'prev-day': 'Día anterior',
     'btn-view-report': 'Ver reporte',
-    'btn-download-pdf': 'Descargar PDF',
-    'report-total': 'Tiempo total',
-    'report-tasks': 'tareas',
+    'lbl-tagline': 'Hazlo. Mídelo. Listo.',
+    'empty-title': '¿Por dónde empiezas?',
+    'carried': '{time} de días anteriores',
+    'undo': 'Deshacer',
+    'toast-deleted': 'Tarea eliminada',
+    'toast-storage-error': 'No se pudo guardar: el almacenamiento del navegador está lleno o bloqueado. Guarda un respaldo desde Reportes.',
+    'toast-pdf-error': 'No se pudo crear el PDF. Revisa tu conexión e inténtalo de nuevo.',
+    'toast-import-bad': 'Ese archivo no es un respaldo de DoYourStuff.',
+    'toast-imported': 'Respaldo restaurado. Días agregados: {days}. Tareas de hoy: {tasks}.',
+    'lbl-resume-title': '¿Seguías en eso?',
+    'resume-body': 'El cronómetro quedó corriendo y la app estuvo cerrada {time}. ¿Contamos ese tiempo?',
+    'resume-add': 'Sí, sumar {time}',
+    'lbl-resume-stop': 'No, detenerlo cuando salí',
+    'lbl-newday-live': 'El cronómetro activo sigue corriendo en el nuevo día.',
+    'lbl-include-done': 'Traer también las terminadas, como pendientes',
+    'lbl-summary-title': 'Tiempo por grupo',
+    'lbl-period-week': 'Semana',
+    'lbl-period-month': 'Mes',
+    'lbl-period-all': 'Todo',
+    'all-time': 'Todo el historial',
+    'summary-empty': 'Sin tiempo registrado en este periodo.',
+    'day': 'día',
+    'days': 'días',
+    'lbl-csv': 'Exportar CSV',
+    'lbl-history-title': 'Días anteriores',
+    'lbl-backup-title': 'Respaldo',
+    'lbl-backup-sub': 'Tus datos solo viven en este navegador. Guarda una copia para no perderlos o pasarlos a otro dispositivo.',
+    'lbl-backup-export': 'Guardar respaldo',
+    'lbl-backup-import': 'Restaurar respaldo',
+    'tooltip-prev': 'Periodo anterior',
+    'tooltip-next': 'Periodo siguiente',
+    'pdf-open': 'pendientes',
+    'csv-head': ['Fecha', 'Grupo', 'Tarea', 'Estado', 'Tiempo', 'Segundos'],
     aboutHtml: `
       <h3>¿Qué es DoYourStuff?</h3>
       <p>DoYourStuff es un rastreador de tareas minimalista con cronómetros integrados. Sin distracciones, sin cuentas, sin datos en la nube. Todo lo que registras se queda en tu dispositivo.</p>
       <h3>¿Cómo funciona?</h3>
       <p>Agrega una tarea y presiona {{play}} para iniciar el cronómetro, {{pause}} para pausarlo y {{check}} para marcarla como terminada. Al final del día —o cuando quieras— abre <strong>Reportes</strong> para ver el resumen, revisar días anteriores o descargar un PDF.</p>
+      <p>Si cierras la app con un cronómetro activo, al volver te preguntará si ese tiempo cuenta. Si pasa la medianoche, el tiempo se reparte entre los dos días.</p>
       <h3>Grupos</h3>
       <p>Usa el ícono {{folder}} en cualquier tarea para asignarla a un grupo. Puedes crear grupos nuevos, elegir uno existente o quitarle el grupo a una tarea. Los grupos se muestran como secciones separadas en tu lista y puedes renombrarlos en cualquier momento tocando el ícono {{edit}} junto al nombre del grupo.</p>
       <h3>Ordenar tareas</h3>
       <p>Usa los botones {{up}} {{down}} para reordenar las tareas dentro de su grupo. Las tareas completadas se mueven automáticamente al fondo.</p>
       <h3>Reportes e historial</h3>
-      <p>Cada día se guarda automáticamente en tu historial al detectar un cambio de fecha. En la sección de <strong>Reportes</strong> puedes ver el desglose de tiempo por tarea de cualquier día y descargar el reporte en PDF. El historial se conserva indefinidamente en tu navegador.</p>
+      <p>Cada día se guarda automáticamente en tu historial al detectar un cambio de fecha. En la sección de <strong>Reportes</strong> puedes ver el desglose de tiempo por tarea de cualquier día y descargar el reporte en PDF. También puedes ver tu tiempo por grupo de la semana, el mes o todo el historial, y exportarlo a CSV.</p>
+      <h3>Respaldo</h3>
+      <p>El historial solo existe en tu navegador: si borras sus datos, se pierde. En <strong>Reportes</strong> puedes guardar un respaldo y restaurarlo en este u otro dispositivo. Restaurar agrega lo que falte y no reemplaza nada.</p>
       <h3>Nuevo día</h3>
       <p>Al abrir la app en un día nuevo verás un aviso. Puedes empezar con la lista limpia o pasar tus tareas al día nuevo —conservando o reseteando los tiempos acumulados.</p>
       <h3>Instalar como app</h3>
@@ -131,9 +146,9 @@ const LANGS = {
         <li><strong>Android (Chrome):</strong> Menú ⋮ → "Añadir a pantalla de inicio" o "Instalar app".</li>
         <li><strong>Escritorio (Chrome / Edge):</strong> Ícono ⊕ en la barra de dirección.</li>
       </ul>
-      <p>Una vez instalada, la app abre en pantalla completa sin barra del navegador.</p>
+      <p>Una vez instalada, la app abre en pantalla completa sin barra del navegador y funciona sin conexión.</p>
       <h3>Privacidad</h3>
-      <p>No recopilamos ningún dato personal. Todo se guarda localmente en tu navegador mediante <code>localStorage</code>. Consulta nuestro <a href="#" onclick="document.getElementById('aboutOverlay').classList.remove('open');document.getElementById('privacyOverlay').classList.add('open');return false;">Aviso de Privacidad</a> para más detalles.</p>
+      <p>No recopilamos ningún dato personal. Todo se guarda localmente en tu navegador mediante <code>localStorage</code>. Consulta nuestro <a href="#" onclick="closeModal('aboutOverlay');openModal('privacyOverlay');return false;">Aviso de Privacidad</a> para más detalles.</p>
       <h3>Contacto</h3>
       <p>¿Tienes sugerencias, dudas o comentarios? Escríbenos a <a href="mailto:hola@doyourstuff.com">hola@doyourstuff.com</a> y te respondemos a la brevedad.</p>
     `,
@@ -147,6 +162,7 @@ const LANGS = {
       <div class="cookie-row">
         <span class="cookie-tag">dys_today_v4</span>
         <span class="cookie-tag">dys_history_v4</span>
+        <span class="cookie-tag">dys_last_seen</span>
         <span class="cookie-tag">dys_default_group</span>
         <span class="cookie-tag">dys_lang</span>
         <span class="cookie-tag">dys_theme</span>
@@ -154,9 +170,11 @@ const LANGS = {
       <ul>
         <li><strong>dys_today_v4:</strong> Tareas del día actual (título, estado, tiempo acumulado, grupos).</li>
         <li><strong>dys_history_v4:</strong> Historial de días anteriores. Se conserva indefinidamente hasta que el usuario lo borre desde Reportes.</li>
+        <li><strong>dys_last_seen:</strong> Última hora en que la app estuvo abierta con un cronómetro activo.</li>
         <li><strong>dys_default_group:</strong> Identificador del grupo de tareas predeterminado.</li>
         <li><strong>dys_lang / dys_theme:</strong> Preferencias de idioma y tema visual.</li>
       </ul>
+      <p>Si alguno de estos registros se daña, se guarda una copia con el sufijo <code>_corrupt</code>. El navegador también guarda una copia de los archivos de la app para que funcione sin conexión.</p>
       <p>Ninguno de estos datos sale de tu dispositivo ni es accesible por terceros.</p>
       <h3>Cloudflare</h3>
       <p>Este sitio está distribuido a través de <strong>Cloudflare</strong> (CDN y seguridad). Cloudflare puede establecer sus propias cookies técnicas:</p>
@@ -168,11 +186,7 @@ const LANGS = {
       <p>Estas cookies son gestionadas exclusivamente por Cloudflare con fines de seguridad y caché. DoYourStuff no tiene acceso a ellas. Ver <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">política de privacidad de Cloudflare</a>.</p>
       <p>También usamos <strong>Cloudflare Web Analytics</strong> para conocer las visitas y el rendimiento del sitio. No usa cookies ni <code>localStorage</code>, y no recibe tus tareas ni tu historial.</p>
       <h3>Recursos externos</h3>
-      <p>Al abrir el sitio, tu navegador puede conectarse a estos servicios, que en ese caso reciben tu dirección IP y datos técnicos del navegador. Nunca reciben tus tareas ni tu historial:</p>
-      <ul>
-        <li><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com): Tipografías del sitio. Normalmente Cloudflare las entrega desde nuestro propio dominio, pero el navegador puede conectarse a Google. Ver <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener">política de privacidad de Google</a>.</li>
-        <li><strong>cdnjs</strong> (cdnjs.cloudflare.com, operado por Cloudflare): Librería jsPDF para generar los reportes. El PDF se crea en tu dispositivo.</li>
-      </ul>
+      <p>Las tipografías y la librería que genera los PDF se sirven desde nuestro propio dominio. El PDF, el CSV y los respaldos se crean en tu dispositivo.</p>
       <h3>Cambios a este aviso</h3>
       <p>Cualquier actualización se reflejará en esta página con la fecha correspondiente.</p>
     `
@@ -181,20 +195,18 @@ const LANGS = {
     htmlLang: 'en',
     title: 'DoYourStuff — Track Your Day, One Task at a Time',
     metaDesc: 'Minimal daily task tracker with built-in timers. Add tasks, track how long each one takes, and wrap up your day with a clean PDF report. No account needed.',
-    'lbl-new-task': '// new task',
+    'lbl-new-task': 'New task',
     'lbl-add': 'Add',
     'task-placeholder': 'What are you working on today?',
-    'lbl-total': 'Total tasks',
-    'lbl-running': 'In progress',
-    'lbl-done': 'Completed',
-    'lbl-time': 'Total time',
-    'lbl-today': 'today',
-    'lbl-accumulated': '// time tracked today',
+    'lbl-total': 'tasks',
+    'lbl-running': 'in progress',
+    'lbl-done': 'done',
+    'lbl-accumulated': 'Time tracked today',
     'lbl-reports-btn': 'Reports',
     'lbl-about-btn': 'About',
     'lbl-privacy-btn': 'Privacy',
     'lbl-reports-title': 'Reports',
-    'lbl-reports-sub': 'Daily history',
+    'lbl-reports-sub': 'Your day, your week, your history',
     'lbl-today-report': 'Today',
     'lbl-clear-history': 'Clear history',
     'lbl-reports-close': 'Close',
@@ -204,13 +216,9 @@ const LANGS = {
     'lbl-clear-history-no': 'Cancel',
     'lbl-day-report-download': 'Download PDF',
     'lbl-day-report-close': 'Close',
-    'lbl-confirm-title': 'Delete task?',
-    'lbl-confirm-sub': 'This action cannot be undone',
-    'lbl-confirm-yes': 'Yes, delete',
-    'lbl-confirm-no': 'Cancel',
-    'lbl-newday-title': 'New day',
-    'lbl-newday-body': 'You have tasks from the previous day. What would you like to do?',
-    'lbl-newday-body2': 'Do you want to keep the accumulated time or start the timers fresh?',
+    'lbl-newday-title': 'New day. What’s next?',
+    'lbl-newday-body': 'Yesterday is saved in your history. What should we do with its tasks?',
+    'lbl-newday-body2': 'Keep the time on each task or start from zero? Time from earlier days never counts toward today’s total.',
     'lbl-fresh': 'Clear and start new day',
     'lbl-carry': 'Carry tasks to new day',
     'lbl-keep-times': 'Keep accumulated time',
@@ -219,7 +227,7 @@ const LANGS = {
     'lbl-about-sub': 'DoYourStuff.com',
     'lbl-about-close': 'Close',
     'lbl-privacy-title': 'Privacy Policy',
-    'lbl-privacy-sub': 'Last updated: December 23, 2026',
+    'lbl-privacy-sub': 'Last updated: December 28, 2026',
     'lbl-privacy-close': 'Close',
     'lbl-group-title': 'Assign group',
     'lbl-group-sub': 'Select a group or create a new one',
@@ -227,7 +235,6 @@ const LANGS = {
     'lbl-group-create': 'Create',
     'lbl-group-remove': 'No group',
     'lbl-group-cancel': 'Cancel',
-    'lbl-group-rename': 'Rename group',
     'lbl-no-group': 'Ungrouped',
     // Edit time
     'lbl-edit-time-title': 'Edit time',
@@ -243,22 +250,12 @@ const LANGS = {
     'lbl-clear-day-yes': 'Yes, delete everything',
     'lbl-clear-day-no': 'Cancel',
     'lbl-clear-day-body': 'If you delete today\'s data, nothing will be saved to your report history. Your tasks and tracked times will be gone for good.\n\nIf you\'d rather keep your data, just close this — come back tomorrow and the app will ask what you want to do: start fresh or carry your tasks over. Everything gets saved automatically at the end of each day.',
-    statusLabel: { idle: 'WAITING', running: 'IN PROGRESS', paused: 'PAUSED', done: 'DONE' },
-    'empty-tasks': 'No tasks yet. Add one above.',
-    'no-tasks': 'NO TASKS RECORDED',
+    statusLabel: { idle: 'Not started', running: 'In progress', paused: 'Paused', done: 'Done' },
+    'empty-tasks': 'Write down the first task of the day, press play and get going. We’ll watch the clock.',
+    'no-tasks': 'No tasks recorded',
     'no-history': 'No previous days recorded.',
-    'pdf-daily-label': 'DAILY REPORT',
-    'pdf-task-detail': '// TASK BREAKDOWN',
-    'pdf-total-row': 'TOTAL TIME FOR THE DAY',
-    'pdf-generated': 'Generated',
-    'pdf-task-col': 'TASK',
-    'pdf-status-col': 'STATUS',
-    'pdf-time-col': 'TIME',
-    'pdf-stats': ['TOTAL TASKS', 'COMPLETED', 'IN PROGRESS', 'TOTAL TIME'],
-    'pdf-no-tasks': 'NO TASKS RECORDED',
-    'title-base': 'DoYourStuff',
-    'title-with-running': '▶ DoYourStuff',
-    'title-with-paused': '⏸ DoYourStuff',
+    'pdf-daily-label': 'Daily report',
+    'pdf-total-row': 'Total time for the day',
     'tooltip-group': 'Assign to a group',
     'tooltip-up': 'Move task up',
     'tooltip-down': 'Move task down',
@@ -281,23 +278,55 @@ const LANGS = {
     'tooltip-rename-group': 'Rename group',
     'tooltip-move-up': 'Move group up',
     'tooltip-move-down': 'Move group down',
-    'beforeunload': 'You have an active timer. Closing will pause it. Leave anyway?',
     'prev-day': 'Previous day',
     'btn-view-report': 'View report',
-    'btn-download-pdf': 'Download PDF',
-    'report-total': 'Total time',
-    'report-tasks': 'tasks',
+    'lbl-tagline': 'Do it. Time it. Done.',
+    'empty-title': 'What’s first?',
+    'carried': '{time} from earlier days',
+    'undo': 'Undo',
+    'toast-deleted': 'Task deleted',
+    'toast-storage-error': 'Couldn’t save: browser storage is full or blocked. Save a backup from Reports.',
+    'toast-pdf-error': 'Couldn’t create the PDF. Check your connection and try again.',
+    'toast-import-bad': 'That file isn’t a DoYourStuff backup.',
+    'toast-imported': 'Backup restored. Days added: {days}. Tasks for today: {tasks}.',
+    'lbl-resume-title': 'Were you still on it?',
+    'resume-body': 'The timer was left running and the app was closed for {time}. Should that time count?',
+    'resume-add': 'Yes, add {time}',
+    'lbl-resume-stop': 'No, stop it when I left',
+    'lbl-newday-live': 'Your running timer carries on into the new day.',
+    'lbl-include-done': 'Also bring completed tasks back as pending',
+    'lbl-summary-title': 'Time by group',
+    'lbl-period-week': 'Week',
+    'lbl-period-month': 'Month',
+    'lbl-period-all': 'All',
+    'all-time': 'All time',
+    'summary-empty': 'No time tracked in this period.',
+    'day': 'day',
+    'days': 'days',
+    'lbl-csv': 'Export CSV',
+    'lbl-history-title': 'Previous days',
+    'lbl-backup-title': 'Backup',
+    'lbl-backup-sub': 'Your data only lives in this browser. Save a copy to keep it safe or move it to another device.',
+    'lbl-backup-export': 'Save backup',
+    'lbl-backup-import': 'Restore backup',
+    'tooltip-prev': 'Previous period',
+    'tooltip-next': 'Next period',
+    'pdf-open': 'open',
+    'csv-head': ['Date', 'Group', 'Task', 'Status', 'Time', 'Seconds'],
     aboutHtml: `
       <h3>What is DoYourStuff?</h3>
       <p>DoYourStuff is a minimalist task tracker with built-in timers. No distractions, no accounts, no cloud data — everything you log stays on your device.</p>
       <h3>How it works</h3>
       <p>Add a task and press {{play}} to start the timer, {{pause}} to pause, and {{check}} to mark it done. Open <strong>Reports</strong> at any time to view your daily summary, browse past days, or download a PDF.</p>
+      <p>If you close the app with a timer running, it asks whether that time counts when you come back. If a timer runs past midnight, its time is split between the two days.</p>
       <h3>Groups</h3>
       <p>Use the {{folder}} icon on any task to assign it to a group. You can create new groups, pick an existing one, or remove a task from its group. Groups appear as labeled sections in your task list. Tap {{edit}} next to a group name to rename it at any time.</p>
       <h3>Reordering tasks</h3>
       <p>Use the {{up}} {{down}} buttons to move tasks up or down within their group. Completed tasks are automatically moved to the bottom.</p>
       <h3>Reports & history</h3>
-      <p>Each day is automatically saved to your history when a new day is detected. In <strong>Reports</strong> you can view the time breakdown for any past day and download a PDF report. Your history is stored indefinitely in your browser.</p>
+      <p>Each day is automatically saved to your history when a new day is detected. In <strong>Reports</strong> you can view the time breakdown for any past day and download a PDF report. You can also see your time by group for the week, the month or all time, and export it to CSV.</p>
+      <h3>Backup</h3>
+      <p>Your history only exists in your browser: if you clear its data, it is gone. In <strong>Reports</strong> you can save a backup and restore it on this or another device. Restoring adds whatever is missing and never replaces anything.</p>
       <h3>New day</h3>
       <p>When you open the app on a new day, you'll see a prompt. You can start fresh or carry your tasks over — keeping or resetting accumulated times.</p>
       <h3>Install as an app</h3>
@@ -306,9 +335,9 @@ const LANGS = {
         <li><strong>Android (Chrome):</strong> Menu ⋮ → "Add to Home Screen" or "Install app".</li>
         <li><strong>Desktop (Chrome / Edge):</strong> Install icon (⊕) in the address bar.</li>
       </ul>
-      <p>Once installed, the app opens full-screen without the browser bar, just like a native app.</p>
+      <p>Once installed, the app opens full-screen without the browser bar and works offline.</p>
       <h3>Privacy</h3>
-      <p>We collect no personal data. Everything is saved locally in your browser via <code>localStorage</code>. See our <a href="#" onclick="document.getElementById('aboutOverlay').classList.remove('open');document.getElementById('privacyOverlay').classList.add('open');return false;">Privacy Policy</a> for details.</p>
+      <p>We collect no personal data. Everything is saved locally in your browser via <code>localStorage</code>. See our <a href="#" onclick="closeModal('aboutOverlay');openModal('privacyOverlay');return false;">Privacy Policy</a> for details.</p>
       <h3>Contact</h3>
       <p>Questions, suggestions, or feedback? Reach us at <a href="mailto:hello@doyourstuff.com">hello@doyourstuff.com</a> — we'd love to hear from you.</p>
     `,
@@ -322,6 +351,7 @@ const LANGS = {
       <div class="cookie-row">
         <span class="cookie-tag">dys_today_v4</span>
         <span class="cookie-tag">dys_history_v4</span>
+        <span class="cookie-tag">dys_last_seen</span>
         <span class="cookie-tag">dys_default_group</span>
         <span class="cookie-tag">dys_lang</span>
         <span class="cookie-tag">dys_theme</span>
@@ -329,9 +359,11 @@ const LANGS = {
       <ul>
         <li><strong>dys_today_v4:</strong> Today's tasks (title, status, elapsed time, groups).</li>
         <li><strong>dys_history_v4:</strong> History of past days. Kept indefinitely until the user clears it from Reports.</li>
+        <li><strong>dys_last_seen:</strong> Last time the app was open with a timer running.</li>
         <li><strong>dys_default_group:</strong> Identifier of the default task group.</li>
         <li><strong>dys_lang / dys_theme:</strong> Language and theme preferences.</li>
       </ul>
+      <p>If one of these records gets damaged, a copy is kept with the <code>_corrupt</code> suffix. The browser also keeps a copy of the app’s files so it works offline.</p>
       <p>None of this data leaves your device or is accessible by third parties.</p>
       <h3>Cloudflare</h3>
       <p>This site is distributed through <strong>Cloudflare</strong> (CDN and security). Cloudflare may set its own technical cookies:</p>
@@ -343,11 +375,7 @@ const LANGS = {
       <p>These cookies are managed exclusively by Cloudflare for security and caching purposes. DoYourStuff has no access to them. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's Privacy Policy</a>.</p>
       <p>We also use <strong>Cloudflare Web Analytics</strong> to understand site visits and performance. It does not use cookies or <code>localStorage</code>, and it does not receive your tasks or history.</p>
       <h3>External resources</h3>
-      <p>When you open the site, your browser may connect to these services, which in that case receive your IP address and technical browser data. They never receive your tasks or history:</p>
-      <ul>
-        <li><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com): The site's typefaces. Cloudflare normally delivers them from our own domain, but your browser may connect to Google. See <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-        <li><strong>cdnjs</strong> (cdnjs.cloudflare.com, operated by Cloudflare): The jsPDF library used to generate reports. The PDF is created on your device.</li>
-      </ul>
+      <p>Typefaces and the library that generates PDFs are served from our own domain. PDFs, CSV files and backups are created on your device.</p>
       <h3>Changes to this policy</h3>
       <p>Any updates will be reflected on this page with the corresponding date.</p>
     `
@@ -359,8 +387,6 @@ const LANGS = {
 // ═══════════════════════════════════════════════
 const ICON_PATHS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
-  spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
-  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
   play: '<path d="M7 4.5v15l12.5-7.5z"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
   check: '<path d="M4.5 12.5l5 5L19.5 7"/>',
@@ -370,6 +396,8 @@ const ICON_PATHS = {
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   up: '<path d="M6 15l6-6 6 6"/>',
+  left: '<path d="M15 6l-6 6 6 6"/>',
+  right: '<path d="M9 6l6 6-6 6"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
   undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
@@ -380,7 +408,6 @@ const ICON_PATHS = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
-  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 };
 function ic(name) {
@@ -390,665 +417,801 @@ function hydrateIcons(root) {
   (root || document).querySelectorAll('.ico[data-icon]').forEach(el => { if (!el.firstChild) el.innerHTML = ic(el.dataset.icon); });
 }
 
-let currentLang = localStorage.getItem('dys_lang') || 'en';
-function t(k) { return LANGS[currentLang][k] ?? LANGS.es[k] ?? k; }
+// ── STORAGE ──
+// Every read and write goes through here so a full or blocked store is reported, never ignored.
+const LS_TODAY = 'dys_today_v4';
+const LS_HIST = 'dys_history_v4';
+const LS_SEEN = 'dys_last_seen';
+const DEFAULT_GROUP_KEY = 'dys_default_group';
+function readKey(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function writeKey(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function readJSON(k) {
+  const raw = readKey(k); if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { writeKey(k + '_corrupt', raw); return null; } // keep a copy: the next save overwrites it
+}
+function loadHistory() { const h = readJSON(LS_HIST); return Array.isArray(h) ? h : []; }
+function saveHistory(a) { const ok = writeKey(LS_HIST, JSON.stringify(a)); if (!ok) toastError(); return ok; }
+
+// ── LANGUAGE ──
+let currentLang = readKey('dys_lang') || ((navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en');
+const urlLang = new URLSearchParams(location.search).get('lang');
+if (urlLang === 'en' || urlLang === 'es') currentLang = urlLang;
+if (!LANGS[currentLang]) currentLang = 'en';
+const locale = () => currentLang === 'en' ? 'en-US' : 'es-MX';
+function t(k, vars) {
+  let s = LANGS[currentLang][k] ?? LANGS.en[k] ?? k;
+  if (vars) for (const v in vars) s = s.replace(`{${v}}`, vars[v]);
+  return s;
+}
 function tSt(s) { return LANGS[currentLang].statusLabel[s] || s; }
-function setLang(lang) { currentLang = lang; localStorage.setItem('dys_lang', lang); applyLang(); render(); }
+function setLang(lang) {
+  currentLang = lang; writeKey('dys_lang', lang);
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) { url.searchParams.set('lang', lang); history.replaceState(null, '', url); }
+  applyLang(); render(); tick();
+}
 
 function applyLang() {
   const L = LANGS[currentLang];
   document.documentElement.lang = L.htmlLang;
-  document.title = L.title;
-  document.querySelector('meta[name="description"]').setAttribute('content', L.metaDesc);
-  document.getElementById('langEs').classList.toggle('active', currentLang === 'es');
-  document.getElementById('langEn').classList.toggle('active', currentLang === 'en');
-  const ids = [
-    'lbl-new-task', 'lbl-add', 'lbl-total', 'lbl-running', 'lbl-done', 'lbl-time', 'lbl-today',
-    'lbl-accumulated', 'lbl-reports-btn', 'lbl-about-btn', 'lbl-privacy-btn',
-    'lbl-reports-title', 'lbl-reports-sub', 'lbl-today-report', 'lbl-clear-history', 'lbl-reports-close',
-    'lbl-clear-history-title', 'lbl-clear-history-sub', 'lbl-clear-history-yes', 'lbl-clear-history-no',
-    'lbl-day-report-download', 'lbl-day-report-close',
-    'lbl-confirm-title', 'lbl-confirm-sub', 'lbl-confirm-yes', 'lbl-confirm-no',
-    'lbl-newday-title', 'lbl-fresh', 'lbl-carry', 'lbl-keep-times', 'lbl-reset-times',
-    'lbl-about-title', 'lbl-about-sub', 'lbl-about-close',
-    'lbl-privacy-title', 'lbl-privacy-sub', 'lbl-privacy-close',
-    'lbl-group-title', 'lbl-group-sub', 'lbl-group-create', 'lbl-group-remove', 'lbl-group-cancel',
-    'lbl-edit-time-title', 'lbl-edit-time-sub', 'lbl-edit-time-save', 'lbl-edit-time-cancel', 'lbl-edit-time-error',
-    'lbl-clear-day-title', 'lbl-clear-day-sub', 'lbl-clear-day-yes', 'lbl-clear-day-no'
-  ];
-  ids.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t(id); });
-  const nb = document.getElementById('lbl-newday-body'); if (nb) nb.textContent = t('lbl-newday-body');
-  const nb2 = document.getElementById('lbl-newday-body2'); if (nb2) nb2.textContent = t('lbl-newday-body2');
-  const inp = document.getElementById('taskInput'); if (inp) inp.placeholder = t('task-placeholder');
-  const gi = document.getElementById('groupNameInput'); if (gi) gi.placeholder = t('lbl-group-placeholder');
-  // Clear day body (multiline)
-  const cdb = document.getElementById('lbl-clear-day-body');
-  if (cdb) cdb.innerHTML = t('lbl-clear-day-body').replace(/\n\n/g, '<br><br>');
-  // Clear day button label
-  const cdBtn = document.getElementById('reportTodayClearBtn');
-  if (cdBtn) cdBtn.textContent = t('lbl-clear-day-btn');
-  document.getElementById('headerDate').textContent = friendlyDate();
+  document.querySelectorAll('[id^="lbl-"]').forEach(el => { if (L[el.id]) el.textContent = L[el.id]; });
+  for (const [id, lang] of [['langEs', 'es'], ['langEn', 'en']]) {
+    const b = document.getElementById(id);
+    b.classList.toggle('active', currentLang === lang);
+    b.setAttribute('aria-pressed', currentLang === lang);
+    b.title = t('tooltip-lang-' + lang);
+  }
+  document.getElementById('taskInput').placeholder = t('task-placeholder');
+  document.getElementById('groupNameInput').placeholder = t('lbl-group-placeholder');
+  document.getElementById('groupNameInput').setAttribute('aria-label', t('lbl-group-placeholder'));
+  document.getElementById('reportTodayClearBtn').textContent = t('lbl-clear-day-btn');
   document.getElementById('about-body').innerHTML = L.aboutHtml.replace(/\{\{(\w+)\}\}/g, (m, n) => `<span class="inline-ico">${ic(n)}</span>`);
   document.getElementById('privacy-body').innerHTML = L.privacyHtml;
-  const tb = document.getElementById('themeToggleBtn');
-  if (tb) tb.title = currentTheme === 'dark' ? t('tooltip-theme-dark') : t('tooltip-theme');
-  document.getElementById('addBtn').title = t('tooltip-add');
-  document.getElementById('reportsBtn').title = t('tooltip-reports');
-  document.getElementById('aboutBtn').title = t('tooltip-about');
-  document.getElementById('privacyBtn').title = t('tooltip-privacy');
-  document.getElementById('langEs').title = t('tooltip-lang-es');
-  document.getElementById('langEn').title = t('tooltip-lang-en');
+  for (const [id, key] of [['addBtn', 'tooltip-add'], ['reportsBtn', 'tooltip-reports'], ['aboutBtn', 'tooltip-about'], ['privacyBtn', 'tooltip-privacy'], ['summaryPrev', 'tooltip-prev'], ['summaryNext', 'tooltip-next']]) {
+    const b = document.getElementById(id); b.title = t(key); b.setAttribute('aria-label', t(key));
+  }
+  labelThemeButton();
   // Keep default group name in sync with current language
   const dg = groups.find(g => g.isDefault);
   if (dg) dg.name = t('lbl-no-group');
-  updateTabTitle();
-  const _sm = (a, v, c) => { const e = document.querySelector('meta[' + a + '="' + v + '"]'); if (e) e.setAttribute('content', c); };
-  _sm('property', 'og:title', L.title); _sm('property', 'og:description', L.metaDesc);
-  _sm('property', 'og:locale', currentLang === 'en' ? 'en_US' : 'es_MX');
-  _sm('name', 'twitter:title', L.title); _sm('name', 'twitter:description', L.metaDesc);
+  const setMeta = (sel, v) => { const e = document.querySelector(sel); if (e) e.setAttribute('content', v); };
+  setMeta('meta[name="description"]', L.metaDesc);
+  setMeta('meta[property="og:title"]', L.title); setMeta('meta[property="og:description"]', L.metaDesc);
+  setMeta('meta[property="og:locale"]', currentLang === 'en' ? 'en_US' : 'es_MX');
+  setMeta('meta[name="twitter:title"]', L.title); setMeta('meta[name="twitter:description"]', L.metaDesc);
+  // Each language is its own canonical page, matching hreflang and the sitemap
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+  canonical.href = 'https://doyourstuff.com/' + (new URLSearchParams(location.search).get('lang') === 'es' ? '?lang=es' : '');
 }
 
 // ── THEME ──
-let currentTheme = localStorage.getItem('dys_theme') || 'light';
+// Follows the device until the user picks one.
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+let currentTheme = readKey('dys_theme') || (darkQuery.matches ? 'dark' : 'light');
+function labelThemeButton() {
+  const btn = document.getElementById('themeToggleBtn');
+  btn.title = currentTheme === 'dark' ? t('tooltip-theme-dark') : t('tooltip-theme');
+  btn.setAttribute('aria-label', btn.title);
+}
 function applyTheme(theme) {
   currentTheme = theme;
   document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : '');
-  const btn = document.getElementById('themeToggleBtn');
-  if (btn) { btn.innerHTML = ic(theme === 'dark' ? 'sun' : 'moon'); btn.title = theme === 'dark' ? t('tooltip-theme-dark') : t('tooltip-theme'); }
-  localStorage.setItem('dys_theme', theme);
+  document.getElementById('themeToggleBtn').innerHTML = ic(theme === 'dark' ? 'sun' : 'moon');
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', theme === 'dark' ? '#111217' : '#F3F4F6'));
+  labelThemeButton();
 }
-function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); writeKey('dys_theme', currentTheme); }
+darkQuery.addEventListener('change', e => { if (!readKey('dys_theme')) applyTheme(e.matches ? 'dark' : 'light'); });
 
 // ── UTILS ──
 const pad = n => String(n).padStart(2, '0');
-function formatTime(ms) {
-  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
-  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(sc)}` : `${pad(m)}:${pad(sc)}`;
-}
 function formatTimeFull(ms) {
-  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
-  return `${pad(h)}:${pad(m)}:${pad(sc)}`;
+  const s = Math.floor(ms / 1000);
+  return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+}
+function formatTime(ms) { return ms >= 3600000 ? formatTimeFull(ms) : formatTimeFull(ms).slice(3); }
+function formatDuration(ms) {
+  const m = Math.round(ms / 60000);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
 }
 function dateKey(d) { d = d || new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function keyToDate(key, addDays = 0) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d + addDays); }
 function monthKey(ds) { return ds ? ds.slice(0, 7) : ''; }
-function friendlyDate(d) {
-  const loc = currentLang === 'en' ? 'en-US' : 'es-MX';
-  return (d || new Date()).toLocaleDateString(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
-}
-function friendlyMonth(ym) {
-  const [y, m] = ym.split('-');
-  return new Date(+y, +m - 1, 1).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-MX', { month: 'long', year: 'numeric' }).toUpperCase();
-}
-function friendlyDateFromKey(dk) {
-  const [y, m, d] = dk.split('-');
-  return new Date(+y, +m - 1, +d).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'es-MX', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }).toUpperCase();
-}
+function sentence(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function friendlyDate(d) { return sentence((d || new Date()).toLocaleDateString(locale(), { weekday: 'long', month: 'long', day: 'numeric' })); }
+function friendlyMonth(ym) { return sentence(keyToDate(ym + '-01').toLocaleDateString(locale(), { month: 'long', year: 'numeric' })); }
+function friendlyDateFromKey(dk) { return sentence(keyToDate(dk).toLocaleDateString(locale(), { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' })); }
 function escHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-// Parse "HH:MM:SS" or "MM:SS" string into milliseconds
-function parseTimeInput(str) {
-  const parts = str.trim().split(':').map(p => parseInt(p, 10));
-  if (parts.some(isNaN)) return null;
-  if (parts.length === 3) {
-    return (parts[0] * 3600 + parts[1] * 60 + parts[2]) * 1000;
-  }
-  if (parts.length === 2) {
-    return (parts[0] * 60 + parts[1]) * 1000;
-  }
-  return null;
+function downloadFile(name, type, content) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-// ── STORAGE ──
-const LS_TODAY = 'dys_today_v4';
-const LS_HIST = 'dys_history_v4';
-function saveToday(d) { try { localStorage.setItem(LS_TODAY, JSON.stringify(d)); } catch (e) { } }
-function loadToday() { try { const v = localStorage.getItem(LS_TODAY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-function saveHistory(a) { try { localStorage.setItem(LS_HIST, JSON.stringify(a)); } catch (e) { } }
-function loadHistory() { try { const v = localStorage.getItem(LS_HIST); return v ? JSON.parse(v) : []; } catch (e) { return []; } }
+// Parse "HH:MM:SS" or "MM:SS" into milliseconds; null when it is not a valid time
+function parseTimeInput(str) {
+  const m = str.trim().match(/^(?:(\d{1,3}):)?(\d{1,2}):(\d{1,2})$/);
+  if (!m || +m[2] > 59 || +m[3] > 59) return null;
+  return ((+m[1] || 0) * 3600 + +m[2] * 60 + +m[3]) * 1000;
+}
+
+// ── TOAST ──
+let toastTimer = null;
+function showToast(msg, actionLabel, onAction, ms = 6000) {
+  const btn = document.getElementById('toastAction');
+  document.getElementById('toastMsg').textContent = msg;
+  btn.hidden = !actionLabel; btn.textContent = actionLabel || '';
+  btn.onclick = () => { hideToast(); onAction(); };
+  document.getElementById('toast').classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms);
+}
+function hideToast() { clearTimeout(toastTimer); document.getElementById('toast').classList.remove('show'); }
+function toastError() { showToast(t('toast-storage-error'), null, null, 12000); }
 
 // ── STATE ──
-let tasks = [], groups = [], savedDate = dateKey(), pendingDeleteId = null, editingTaskId = null, groupingTaskId = null, editingGroupId = null, viewingDayKey = null;
-let editingTimeTaskId = null; // NEW: for time editing
+// A task's time is `elapsed` plus, while running, now - `startedAt`. The real
+// startedAt is stored, so nothing is lost if the browser kills the page.
+// `carried` is the part of that time that belongs to earlier days.
+let tasks = [], groups = [], savedDate = dateKey();
+let pendingDay = null;   // tasks from the previous day waiting for the "New day" answer
+let gapSeen = null;      // set while asking about a timer left running with the app closed
+let lastRaw = null;      // the stored state this tab is based on
+let unsaved = false;     // the last write failed, so memory is ahead of storage
+let editingTaskId = null, groupingTaskId = null, editingGroupId = null, viewingDayKey = null, editingTimeTaskId = null;
+const GAP_LIMIT = 2 * 60 * 1000;
 
-function getElapsed(tk) { return tk.status === 'running' && tk.startedAt ? tk.elapsed + (Date.now() - tk.startedAt) : tk.elapsed; }
-function getTotalElapsed() { return tasks.reduce((s, tk) => s + getElapsed(tk), 0); }
+function getElapsed(tk) {
+  if (tk.status !== 'running' || !tk.startedAt) return tk.elapsed;
+  return tk.elapsed + Math.max(0, (gapSeen ?? Date.now()) - tk.startedAt);
+}
+function dayMs(tk) { return Math.max(0, getElapsed(tk) - (tk.carried || 0)); }
+function getTotalElapsed() { return tasks.reduce((s, tk) => s + dayMs(tk), 0); }
+function runningTasks() { return [...tasks, ...(pendingDay ? pendingDay.tasks : [])].filter(tk => tk.status === 'running'); }
+function snapshotToday() { return tasks.map(tk => ({ ...tk, elapsed: getElapsed(tk), startedAt: null })); }
+
 function persistState() {
-  const snap = tasks.map(tk => ({ ...tk, elapsed: getElapsed(tk), startedAt: tk.status === 'running' ? Date.now() : null }));
-  saveToday({ date: savedDate, tasks: snap, groups });
+  const raw = JSON.stringify({ date: savedDate, tasks, groups, ...(pendingDay ? { pendingDay } : {}) });
+  unsaved = !writeKey(LS_TODAY, raw);
+  if (unsaved) toastError(); else lastRaw = raw;
+  touchSeen();
+}
+function touchSeen() { if (gapSeen === null && runningTasks().length) writeKey(LS_SEEN, String(Date.now())); }
+
+// Adopt what another tab saved. Returns true when something changed.
+function syncState() {
+  if (unsaved) return false;
+  const raw = readKey(LS_TODAY);
+  if (raw === lastRaw) return false;
+  const s = readJSON(LS_TODAY) || {};
+  tasks = Array.isArray(s.tasks) ? s.tasks : [];
+  groups = Array.isArray(s.groups) ? s.groups : [];
+  savedDate = s.date || dateKey();
+  pendingDay = s.pendingDay || null;
+  lastRaw = raw;
+  if (gapSeen !== null) { gapSeen = null; closeModal('resumeOverlay'); }
+  syncNewDayModal();
+  return true;
+}
+function commit(change) {
+  syncState();
+  if (change() !== false) persistState();
+  render(); tick();
 }
 
 // ── TASK OPS ──
-const DEFAULT_GROUP_KEY = 'dys_default_group';
+const findTask = id => tasks.find(x => x.id === id);
 function getOrCreateDefaultGroup() {
   let dg = groups.find(g => g.isDefault);
   if (!dg) {
-    const stored = localStorage.getItem(DEFAULT_GROUP_KEY);
-    if (stored) dg = groups.find(g => g.id === +stored);
-  }
-  if (!dg) {
     dg = { id: Date.now(), name: t('lbl-no-group'), isDefault: true };
     groups.push(dg);
-    localStorage.setItem(DEFAULT_GROUP_KEY, String(dg.id));
+    writeKey(DEFAULT_GROUP_KEY, String(dg.id));
   }
   return dg;
 }
-
 function addTask(title) {
-  const dg = getOrCreateDefaultGroup();
-  tasks.unshift({ id: Date.now(), title, status: 'idle', elapsed: 0, startedAt: null, createdAt: Date.now(), finishedAt: null, group: dg.id });
-  persistState(); render();
+  commit(() => {
+    const id = Math.max(Date.now(), ...tasks.map(x => x.id + 1));
+    tasks.unshift({ id, title, status: 'idle', elapsed: 0, startedAt: null, createdAt: Date.now(), finishedAt: null, group: getOrCreateDefaultGroup().id });
+  });
 }
-function startTask(id) { const tk = tasks.find(x => x.id === id); if (!tk || tk.status === 'running') return; tk.status = 'running'; tk.startedAt = Date.now(); persistState(); render(); }
-function pauseTask(id) { const tk = tasks.find(x => x.id === id); if (!tk || tk.status !== 'running') return; tk.elapsed += Date.now() - tk.startedAt; tk.startedAt = null; tk.status = 'paused'; persistState(); render(); }
-function finishTask(id) { const tk = tasks.find(x => x.id === id); if (!tk || tk.status === 'done') return; if (tk.status === 'running') { tk.elapsed += Date.now() - tk.startedAt; tk.startedAt = null; } tk.status = 'done'; tk.finishedAt = Date.now(); persistState(); render(); }
-function restoreTask(id) { const tk = tasks.find(x => x.id === id); if (!tk || tk.status !== 'done') return; tk.status = 'paused'; tk.finishedAt = null; persistState(); render(); }
-function pauseAllRunning() { tasks.forEach(tk => { if (tk.status === 'running') pauseTask(tk.id); }); }
+function stopClock(tk) { tk.elapsed = getElapsed(tk); tk.startedAt = null; }
+function startTask(id) { commit(() => { const tk = findTask(id); if (!tk || tk.status === 'running') return false; tk.status = 'running'; tk.startedAt = Date.now(); }); }
+function pauseTask(id) { commit(() => { const tk = findTask(id); if (!tk || tk.status !== 'running') return false; stopClock(tk); tk.status = 'paused'; }); }
+function finishTask(id) { commit(() => { const tk = findTask(id); if (!tk || tk.status === 'done') return false; stopClock(tk); tk.status = 'done'; tk.finishedAt = Date.now(); }); }
+function restoreTask(id) { commit(() => { const tk = findTask(id); if (!tk || tk.status !== 'done') return false; tk.status = 'paused'; tk.finishedAt = null; }); }
 
+function deleteTask(id) {
+  let removed = null, idx = -1;
+  commit(() => { idx = tasks.findIndex(x => x.id === id); if (idx < 0) return false; removed = tasks.splice(idx, 1)[0]; });
+  if (!removed) return;
+  showToast(t('toast-deleted'), t('undo'), () => commit(() => {
+    if (findTask(id)) return false;
+    if (!groups.some(g => g.id === removed.group)) removed.group = null;
+    tasks.splice(Math.min(idx, tasks.length), 0, removed);
+  }), 8000);
+}
+
+function swap(list, a, b) { const i = list.indexOf(a), j = list.indexOf(b); [list[i], list[j]] = [list[j], list[i]]; }
 function moveTask(id, dir) {
-  const tk = tasks.find(x => x.id === id); if (!tk || tk.status === 'done') return;
-  const bucket = tasks.filter(x => x.group === tk.group && x.status !== 'done');
-  const idx = bucket.indexOf(tk); const ni = idx + dir;
-  if (ni < 0 || ni >= bucket.length) return;
-  const pa = tasks.indexOf(bucket[idx]), pb = tasks.indexOf(bucket[ni]);
-  [tasks[pa], tasks[pb]] = [tasks[pb], tasks[pa]];
-  persistState(); render();
+  commit(() => {
+    const tk = findTask(id); if (!tk || tk.status === 'done') return false;
+    const bucket = tasks.filter(x => x.group === tk.group && x.status !== 'done');
+    const other = bucket[bucket.indexOf(tk) + dir]; if (!other) return false;
+    swap(tasks, tk, other);
+  });
 }
-
 function moveGroup(id, dir) {
-  const usedGids = new Set(tasks.map(tk => tk.group).filter(Boolean));
-  const visible = groups.filter(g => usedGids.has(g.id));
-  const idx = visible.findIndex(g => g.id === id); const ni = idx + dir;
-  if (idx < 0 || ni < 0 || ni >= visible.length) return;
-  const pa = groups.indexOf(visible[idx]), pb = groups.indexOf(visible[ni]);
-  [groups[pa], groups[pb]] = [groups[pb], groups[pa]];
-  persistState(); render();
+  commit(() => {
+    const visible = getAllGroups(), g = visible.find(x => x.id === id);
+    const other = visible[visible.indexOf(g) + dir]; if (!g || !other) return false;
+    swap(groups, g, other);
+  });
 }
 
 // ── EDIT TASK NAME ──
-function startEditTask(id) { editingTaskId = id; render(); setTimeout(() => { const i = document.getElementById('edit-input-' + id); if (i) { i.focus(); i.select(); } }, 0); }
+function focusInput(id) { const i = document.getElementById(id); if (i) { i.focus(); i.select(); } }
+function startEditTask(id) { editingTaskId = id; render(); focusInput('edit-input-' + id); }
 function saveEditTask(id) {
   const i = document.getElementById('edit-input-' + id); if (!i) return;
-  const v = i.value.trim(); if (v) { const tk = tasks.find(x => x.id === id); if (tk) tk.title = v; persistState(); }
-  editingTaskId = null; render();
+  const v = i.value.trim(); editingTaskId = null;
+  commit(() => { const tk = findTask(id); if (!tk || !v) return false; tk.title = v; });
 }
 function cancelEditTask() { editingTaskId = null; render(); }
 function handleEditKeydown(e, id) { if (e.key === 'Enter') { e.preventDefault(); saveEditTask(id); } if (e.key === 'Escape') { e.preventDefault(); cancelEditTask(); } }
 
-// ── EDIT TIME ── NEW
+// ── EDIT TIME ──
 function openEditTimeModal(id) {
-  const tk = tasks.find(x => x.id === id);
-  if (!tk) return;
+  const tk = findTask(id); if (!tk) return;
   editingTimeTaskId = id;
-  // Pre-fill with current elapsed time
-  const currentMs = getElapsed(tk);
-  document.getElementById('editTimeInput').value = formatTimeFull(currentMs);
+  document.getElementById('editTimeInput').value = formatTimeFull(getElapsed(tk));
   document.getElementById('lbl-edit-time-error').style.display = 'none';
   openModal('editTimeOverlay');
-  setTimeout(() => {
-    const inp = document.getElementById('editTimeInput');
-    if (inp) { inp.focus(); inp.select(); }
-  }, 50);
+  focusInput('editTimeInput');
 }
 function saveEditTime() {
-  const inp = document.getElementById('editTimeInput');
-  if (!inp) return;
-  const ms = parseTimeInput(inp.value);
-  if (ms === null || ms < 0) {
-    document.getElementById('lbl-edit-time-error').style.display = 'block';
-    inp.focus();
-    return;
-  }
-  const tk = tasks.find(x => x.id === editingTimeTaskId);
-  if (tk) {
-    tk.elapsed = ms;
-    if (tk.status === 'running') tk.startedAt = Date.now(); // reset running anchor
-    persistState();
-    render();
-  }
-  editingTimeTaskId = null;
+  const inp = document.getElementById('editTimeInput'), ms = parseTimeInput(inp.value);
+  if (ms === null) { document.getElementById('lbl-edit-time-error').style.display = 'block'; inp.focus(); return; }
   closeModal('editTimeOverlay');
-}
-function cancelEditTime() {
-  editingTimeTaskId = null;
-  closeModal('editTimeOverlay');
-}
-function handleEditTimeKeydown(e) {
-  if (e.key === 'Enter') { e.preventDefault(); saveEditTime(); }
-  if (e.key === 'Escape') { e.preventDefault(); cancelEditTime(); }
-}
-
-// ── DELETE ──
-function requestDeleteTask(id) {
-  const tk = tasks.find(x => x.id === id); if (!tk) return;
-  pendingDeleteId = id;
-  document.getElementById('confirmTaskName').textContent = '"' + tk.title + '"';
-  openModal('confirmDeleteOverlay');
-}
-function confirmDeleteTask() {
-  if (pendingDeleteId != null) { tasks = tasks.filter(x => x.id !== pendingDeleteId); pendingDeleteId = null; persistState(); render(); }
-  closeModal('confirmDeleteOverlay');
+  commit(() => {
+    const tk = findTask(editingTimeTaskId); if (!tk) return false;
+    tk.elapsed = ms; tk.carried = Math.min(tk.carried || 0, ms);
+    if (tk.status === 'running') tk.startedAt = Date.now();
+  });
 }
 
 // ── GROUPS ──
-function getGroupName(gid) { if (!gid) return t('lbl-no-group'); const g = groups.find(x => x.id === gid); return g ? g.name : t('lbl-no-group'); }
 function getAllGroups() { const used = new Set(tasks.map(tk => tk.group).filter(Boolean)); return groups.filter(g => used.has(g.id)); }
+function groupLabel(g) { return !g || g.isDefault ? t('lbl-no-group') : g.name; }
+function mergeGroups(a, b) { return [...a, ...b.filter(g => !a.some(x => x.id === g.id))]; }
 
 function openGroupModal(taskId) {
-  groupingTaskId = taskId; renderGroupModal(); openModal('groupOverlay');
-  setTimeout(() => { const i = document.getElementById('groupNameInput'); if (i) i.value = ''; }, 0);
-}
-function renderGroupModal() {
-  const ex = getAllGroups(); const tk = tasks.find(x => x.id === groupingTaskId);
+  const tk = findTask(taskId); if (!tk) return;
+  groupingTaskId = taskId;
+  const ex = getAllGroups();
   document.getElementById('groupExistingList').innerHTML = ex.length
-    ? ex.map(g => `<button class="group-pick-btn${tk && tk.group === g.id ? ' active' : ''}" onclick="assignGroup(${g.id})">${escHtml(g.name)}</button>`).join('')
+    ? ex.map(g => `<button class="group-pick-btn${tk.group === g.id ? ' active' : ''}" onclick="assignGroup(${g.id})">${escHtml(groupLabel(g))}</button>`).join('')
     : `<div class="group-empty-hint">${t('lbl-group-sub')}</div>`;
+  document.getElementById('groupNameInput').value = '';
+  openModal('groupOverlay');
 }
-function assignGroup(gid) { const tk = tasks.find(x => x.id === groupingTaskId); if (tk) { tk.group = gid; persistState(); render(); } closeModal('groupOverlay'); }
+function assignGroup(gid, newGroup) {
+  closeModal('groupOverlay');
+  commit(() => { const tk = findTask(groupingTaskId); if (!tk) return false; if (newGroup) groups.push(newGroup); tk.group = gid; });
+}
 function createAndAssignGroup() {
-  const i = document.getElementById('groupNameInput'); const name = i ? i.value.trim() : '';
-  if (!name) return; const gid = Date.now(); groups.push({ id: gid, name }); assignGroup(gid);
+  const name = document.getElementById('groupNameInput').value.trim(); if (!name) return;
+  const gid = Date.now(); assignGroup(gid, { id: gid, name });
 }
-function removeTaskGroup() { const tk = tasks.find(x => x.id === groupingTaskId); if (tk) { tk.group = null; persistState(); render(); } closeModal('groupOverlay'); }
 
-function startRenameGroup(gid) { editingGroupId = gid; render(); setTimeout(() => { const i = document.getElementById('group-rename-input-' + gid); if (i) { i.focus(); i.select(); } }, 0); }
+function startRenameGroup(gid) { editingGroupId = gid; render(); focusInput('group-rename-input-' + gid); }
 function saveRenameGroup(gid) {
   const i = document.getElementById('group-rename-input-' + gid); if (!i) return;
-  const name = i.value.trim();
-  if (name) {
-    const g = groups.find(x => x.id === gid);
-    if (g) {
-      g.name = name;
-      if (g.isDefault) {
-        delete g.isDefault;
-        localStorage.removeItem('dys_default_group');
-      }
-      persistState();
-    }
-  }
-  editingGroupId = null; render();
+  const name = i.value.trim(); editingGroupId = null;
+  commit(() => { const g = groups.find(x => x.id === gid); if (!g || !name) return false; g.name = name; delete g.isDefault; });
 }
 function cancelRenameGroup() { editingGroupId = null; render(); }
 function handleRenameKeydown(e, gid) { if (e.key === 'Enter') { e.preventDefault(); saveRenameGroup(gid); } if (e.key === 'Escape') { e.preventDefault(); cancelRenameGroup(); } }
 
-// ── TAB TITLE ──
-function updateTabTitle() {
-  const r = tasks.some(tk => tk.status === 'running'), p = tasks.some(tk => tk.status === 'paused');
-  document.title = r ? t('title-with-running') : p ? t('title-with-paused') : t('title-base');
-}
-
 // ── RENDER ──
+function updateTabTitle() {
+  const has = s => tasks.some(tk => tk.status === s);
+  document.title = has('running') ? `▶ ${formatTime(getTotalElapsed())} · DoYourStuff` : has('paused') ? '⏸ DoYourStuff' : t('title');
+}
 function render() { updateStats(); renderList(); updateTabTitle(); }
 function updateStats() {
+  const count = s => tasks.filter(tk => tk.status === s).length;
   document.getElementById('statTotal').textContent = tasks.length;
-  document.getElementById('statRunning').textContent = tasks.filter(tk => tk.status === 'running').length;
-  document.getElementById('statDone').textContent = tasks.filter(tk => tk.status === 'done').length;
-  document.body.classList.toggle('is-running', tasks.some(tk => tk.status === 'running'));
+  document.getElementById('statRunning').textContent = count('running');
+  document.getElementById('statDone').textContent = count('done');
+  document.body.classList.toggle('is-running', count('running') > 0);
+  // Day strip: one segment per task, as wide as the time it took today
+  document.getElementById('dayStrip').innerHTML = tasks.filter(tk => tk.status === 'running' || dayMs(tk) > 0)
+    .sort((a, b) => a.id - b.id).map(tk => `<span data-status="${tk.status}" data-task="${tk.id}"></span>`).join('');
+  updateStrip();
 }
+function updateStrip() { document.querySelectorAll('#dayStrip span').forEach(el => { const tk = findTask(+el.dataset.task); if (tk) el.style.flexGrow = Math.max(1, Math.round(dayMs(tk) / 1000)); }); }
 
-function renderGroupSection(gid, gName, isDefault, groupIdx, groupCount) {
-  const isRenaming = editingGroupId === gid;
-  const active = tasks.filter(tk => tk.group === gid && tk.status !== 'done');
-  const done = tasks.filter(tk => tk.group === gid && tk.status === 'done')
-    .sort((a, b) => (b.finishedAt || b.id) - (a.finishedAt || a.id));
-  const all = [...active, ...done];
-  if (!all.length) return '';
+function byFinished(a, b) { return (b.finishedAt || b.id) - (a.finishedAt || a.id); }
+function renderTasksOf(gid) {
+  const all = tasks.filter(tk => (tk.group || null) === gid);
+  const active = all.filter(tk => tk.status !== 'done'), done = all.filter(tk => tk.status === 'done').sort(byFinished);
+  return [...active, ...done].map(tk => renderTaskItem(tk, active.indexOf(tk), active.length)).join('');
+}
+const btn = (cls, call, tip, icon, off) => `<button class="${cls}" onclick="${call}" title="${t(tip)}" aria-label="${t(tip)}"${off ? ' disabled' : ''}>${ic(icon)}</button>`;
 
-  const canMoveUp = groupIdx > 0, canMoveDown = groupIdx < groupCount - 1;
-  const groupArrowsHtml = (groupCount > 1)
-    ? `<div class="group-arrows"><button class="group-arrow-btn" onclick="moveGroup(${gid},-1)" ${canMoveUp ? '' : 'disabled'} title="${t('tooltip-move-up')}">${ic('up')}</button><button class="group-arrow-btn" onclick="moveGroup(${gid},1)" ${canMoveDown ? '' : 'disabled'} title="${t('tooltip-move-down')}">${ic('down')}</button></div>`
-    : '';
-
-  const headerHtml = isRenaming
-    ? `<div class="group-header">${groupArrowsHtml}<input type="text" class="group-rename-input" id="group-rename-input-${gid}" value="${escHtml(gName)}" maxlength="40" onkeydown="handleRenameKeydown(event,${gid})" onclick="event.stopPropagation()"/><button class="group-rename-save" onclick="saveRenameGroup(${gid})" title="${t('tooltip-edit-save')}">${ic('check')}</button><button class="group-rename-cancel" onclick="cancelRenameGroup()" title="${t('tooltip-edit-cancel')}">${ic('x')}</button></div>`
-    : `<div class="group-header${isDefault ? ' group-header--default' : ''}">${groupArrowsHtml}<span class="group-name">${escHtml(gName)}</span><span class="group-count">${all.length}</span><button class="group-rename-btn" onclick="startRenameGroup(${gid})" title="${t('tooltip-rename-group')}">${ic('edit')}</button></div>`;
-
-  const tasksHtml = all.map((tk, i) => {
-    const inActiveIdx = active.indexOf(tk);
-    return renderTaskItem(tk, inActiveIdx, active.length);
-  }).join('');
-
-  return headerHtml + tasksHtml;
+function renderGroupSection(g, idx, count) {
+  const n = tasks.filter(tk => tk.group === g.id).length;
+  const arrows = count > 1
+    ? `<div class="group-arrows">${btn('group-arrow-btn', `moveGroup(${g.id},-1)`, 'tooltip-move-up', 'up', idx === 0)}${btn('group-arrow-btn', `moveGroup(${g.id},1)`, 'tooltip-move-down', 'down', idx === count - 1)}</div>` : '';
+  const header = editingGroupId === g.id
+    ? `<input type="text" class="group-rename-input" id="group-rename-input-${g.id}" aria-label="${t('tooltip-rename-group')}" value="${escHtml(groupLabel(g))}" maxlength="40" onkeydown="handleRenameKeydown(event,${g.id})">${btn('group-rename-save', `saveRenameGroup(${g.id})`, 'tooltip-edit-save', 'check')}${btn('group-rename-cancel', 'cancelRenameGroup()', 'tooltip-edit-cancel', 'x')}`
+    : `<h2 class="group-name">${escHtml(groupLabel(g))}</h2><span class="group-count">${n}</span>${btn('group-rename-btn', `startRenameGroup(${g.id})`, 'tooltip-rename-group', 'edit')}`;
+  return `<div class="group-header${g.isDefault ? ' group-header--default' : ''}" data-box="g${g.id}">${header}${arrows}</div>${renderTasksOf(g.id)}`;
 }
 
 function renderList() {
   const list = document.getElementById('tasksList');
-  if (!tasks.length) {
-    list.innerHTML = `<div class="empty-state"><div class="empty-icon">${ic('inbox')}</div><p>${t('empty-tasks')}</p></div>`;
-    return;
+  // The list is rebuilt on every change: keep focus and any half-typed name
+  const active = list.contains(document.activeElement) ? document.activeElement : null;
+  const box = active && active.closest('[data-box]');
+  const spot = box && { box: box.dataset.box, idx: [...box.querySelectorAll('button')].indexOf(active) };
+  const typed = [...list.querySelectorAll('input')].map(i => ({ id: i.id, value: i.value, focused: i === active, at: i.selectionStart }));
+
+  if (!tasks.length) list.innerHTML = `<div class="empty-state"><strong>${t('empty-title')}</strong><p>${t('empty-tasks')}</p></div>`;
+  else {
+    const used = getAllGroups();
+    list.innerHTML = used.map((g, i) => renderGroupSection(g, i, used.length)).join('') + renderTasksOf(null);
   }
 
-  const usedGids = new Set(tasks.map(tk => tk.group).filter(Boolean));
-  const orderedGids = groups.filter(g => usedGids.has(g.id)).map(g => g.id);
-
-  let html = '';
-
-  for (let i = 0; i < orderedGids.length; i++) {
-    const gid = orderedGids[i];
-    const g = groups.find(x => x.id === gid); if (!g) continue;
-    html += renderGroupSection(gid, g.name, !!g.isDefault, i, orderedGids.length);
-  }
-
-  // Truly ungrouped tasks (group===null)
-  const ungrouped = tasks.filter(tk => !tk.group);
-  if (ungrouped.length) {
-    const uActive = ungrouped.filter(tk => tk.status !== 'done');
-    const uDone = ungrouped.filter(tk => tk.status === 'done').sort((a, b) => (b.finishedAt || b.id) - (a.finishedAt || a.id));
-    [...uActive, ...uDone].forEach((tk, i) => {
-      const inActiveIdx = uActive.indexOf(tk);
-      html += renderTaskItem(tk, inActiveIdx, uActive.length);
-    });
-  }
-
-  list.innerHTML = html;
+  typed.forEach(o => { const i = document.getElementById(o.id); if (!i) return; i.value = o.value; if (o.focused) { i.focus(); i.setSelectionRange(o.at, o.at); } });
+  if (spot && spot.idx >= 0) focusSpot(spot);
+}
+function focusSpot(spot) {
+  const btns = [...document.querySelectorAll(`[data-box="${spot.box}"] button`)];
+  const b = btns[Math.min(spot.idx, btns.length - 1)];
+  const target = b && b.disabled ? btns.find(x => !x.disabled) : b;
+  if (target) target.focus({ preventScroll: true });
 }
 
-function renderTaskItem(task, idx, groupLen) {
-  const elapsed = getElapsed(task), isDone = task.status === 'done', isRunning = task.status === 'running', isPaused = task.status === 'paused', isEditing = editingTaskId === task.id;
-  const canUp = !isDone && idx > 0, canDown = !isDone && idx < groupLen - 1;
-
-  // Show edit-time icon on done or paused tasks (not while name-editing)
-  const canEditTime = (isDone || isPaused) && !isEditing;
-  const timerHtml = task.status === 'idle'
-    ? `<div class="task-timer">—</div>`
-    : `<div class="task-timer-row">`
-    + `<div class="task-timer${isRunning ? ' task-timer--running' : ''}">${formatTime(elapsed)}</div>`
-    + (canEditTime ? `<button class="timer-edit-btn" onclick="openEditTimeModal(${task.id})" title="${t('tooltip-edit-time')}">${ic('edit')}</button>` : '')
-    + `</div>`;
-
-  const titleHtml = isEditing
-    ? `<div class="task-edit-form"><input type="text" class="task-edit-input" id="edit-input-${task.id}" value="${escHtml(task.title)}" maxlength="80" onkeydown="handleEditKeydown(event,${task.id})" onclick="event.stopPropagation()"/><button class="task-edit-save" onclick="saveEditTask(${task.id})" title="${t('tooltip-edit-save')}">${ic('check')}</button><button class="task-edit-cancel" onclick="cancelEditTask()" title="${t('tooltip-edit-cancel')}">${ic('x')}</button></div>`
+function renderTaskItem(task, idx, activeCount) {
+  const id = task.id, isDone = task.status === 'done', isRunning = task.status === 'running', isEditing = editingTaskId === id;
+  const canEditTime = (isDone || task.status === 'paused') && !isEditing;
+  const title = isEditing
+    ? `<div class="task-edit-form"><input type="text" class="task-edit-input" id="edit-input-${id}" aria-label="${t('tooltip-edit')}" value="${escHtml(task.title)}" maxlength="80" onkeydown="handleEditKeydown(event,${id})">${btn('task-edit-save', `saveEditTask(${id})`, 'tooltip-edit-save', 'check')}${btn('task-edit-cancel', 'cancelEditTask()', 'tooltip-edit-cancel', 'x')}</div>`
     : `<div class="task-title">${escHtml(task.title)}</div>`;
-
-  let controls = '';
-  if (isDone) {
-    controls = `<button class="ctrl-btn edit" onclick="startEditTask(${task.id})" title="${t('tooltip-edit')}" ${isEditing ? 'disabled' : ''}>${ic('edit')}</button><button class="ctrl-btn restore" onclick="restoreTask(${task.id})" title="${t('tooltip-restore')}">${ic('undo')}</button><button class="ctrl-btn delete" onclick="requestDeleteTask(${task.id})" title="${t('tooltip-delete')}">${ic('trash')}</button>`;
-  } else {
-    controls = `<button class="ctrl-btn group-btn" onclick="openGroupModal(${task.id})" title="${t('tooltip-group')}" ${isEditing ? 'disabled' : ''}>${ic('folder')}</button><button class="ctrl-btn edit" onclick="startEditTask(${task.id})" title="${t('tooltip-edit')}" ${isEditing ? 'disabled' : ''}>${ic('edit')}</button>${isRunning ? `<button class="ctrl-btn pause" onclick="pauseTask(${task.id})" title="${t('tooltip-pause')}" ${isEditing ? 'disabled' : ''}>${ic('pause')}</button>` : `<button class="ctrl-btn start" onclick="startTask(${task.id})" title="${t('tooltip-start')}" ${isEditing ? 'disabled' : ''}>${ic('play')}</button>`}<button class="ctrl-btn finish" onclick="finishTask(${task.id})" title="${t('tooltip-finish')}" ${isEditing ? 'disabled' : ''}>${ic('check')}</button><button class="ctrl-btn delete" onclick="requestDeleteTask(${task.id})" title="${t('tooltip-delete')}">${ic('trash')}</button>`;
-  }
-  const arrowsHtml = (!isDone)
-    ? `<div class="task-arrows"><button class="arrow-btn up" onclick="moveTask(${task.id},-1)" title="${t('tooltip-up')}" ${!canUp ? 'disabled' : ''}>${ic('up')}</button><button class="arrow-btn down" onclick="moveTask(${task.id},1)" title="${t('tooltip-down')}" ${!canDown ? 'disabled' : ''}>${ic('down')}</button></div>`
-    : `<div class="task-arrows task-arrows--done"></div>`;
-
-  return `<div class="task-item" data-status="${task.status}" data-id="${task.id}">${arrowsHtml}<div class="task-main">${titleHtml}<div class="task-meta"><div class="task-status-label"><span class="status-dot"></span>${tSt(task.status)}</div>${timerHtml}</div></div><div class="task-controls">${controls}</div></div>`;
+  const meta = `<div class="task-meta">${task.status === 'idle' ? '' : `<div class="task-timer-row"><span class="task-timer">${formatTime(getElapsed(task))}</span>${canEditTime ? btn('timer-edit-btn', `openEditTimeModal(${id})`, 'tooltip-edit-time', 'edit') : ''}</div>`}`
+    + `<span>${tSt(task.status)}</span>${task.carried ? `<span>${t('carried', { time: formatTime(task.carried) })}</span>` : ''}</div>`;
+  const controls = isDone
+    ? btn('ctrl-btn edit', `startEditTask(${id})`, 'tooltip-edit', 'edit', isEditing) + btn('ctrl-btn restore', `restoreTask(${id})`, 'tooltip-restore', 'undo') + btn('ctrl-btn delete', `deleteTask(${id})`, 'tooltip-delete', 'trash')
+    : btn('ctrl-btn finish', `finishTask(${id})`, 'tooltip-finish', 'check', isEditing) + btn('ctrl-btn group-btn', `openGroupModal(${id})`, 'tooltip-group', 'folder', isEditing) + btn('ctrl-btn edit', `startEditTask(${id})`, 'tooltip-edit', 'edit', isEditing) + btn('ctrl-btn delete', `deleteTask(${id})`, 'tooltip-delete', 'trash')
+    + (isRunning ? btn('ctrl-btn pause', `pauseTask(${id})`, 'tooltip-pause', 'pause', isEditing) : btn('ctrl-btn start', `startTask(${id})`, 'tooltip-start', 'play', isEditing));
+  const arrows = isDone || activeCount < 2 ? '<div class="task-arrows task-arrows--done"></div>'
+    : `<div class="task-arrows">${btn('arrow-btn up', `moveTask(${id},-1)`, 'tooltip-up', 'up', idx === 0)}${btn('arrow-btn down', `moveTask(${id},1)`, 'tooltip-down', 'down', idx === activeCount - 1)}</div>`;
+  return `<div class="task-item" data-status="${task.status}" data-id="${id}" data-box="t${id}">${arrows}<div class="task-main">${title}${meta}</div><div class="task-controls">${controls}</div></div>`;
 }
 
 // ── TICK ──
 function tick() {
+  rollDay();
   const now = new Date();
   document.getElementById('headerClock').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  const total = getTotalElapsed();
-  document.getElementById('statTime').textContent = formatTime(total);
-  document.getElementById('endDayTotal').textContent = formatTimeFull(total);
+  document.getElementById('headerDate').textContent = friendlyDate(now);
+  const total = formatTimeFull(getTotalElapsed());
+  document.getElementById('endDayTotal').textContent = total;
+  document.getElementById('reportTodayTime').textContent = total;
   document.querySelectorAll('.task-item[data-status="running"]').forEach(el => {
-    const tk = tasks.find(x => x.id === parseInt(el.dataset.id));
-    if (tk) { const ti = el.querySelector('.task-timer'); if (ti) ti.textContent = formatTime(getElapsed(tk)); }
+    const tk = findTask(+el.dataset.id);
+    if (tk) el.querySelector('.task-timer').textContent = formatTime(getElapsed(tk));
   });
+  if (tasks.some(tk => tk.status === 'running')) updateStrip();
   updateTabTitle();
 }
-setInterval(tick, 1000);
-setInterval(() => { if (tasks.some(tk => tk.status === 'running')) persistState(); }, 10000);
 
-// ── HISTORY ──
-function saveDayToHistory(dateStr, taskSnap, groupSnap) {
-  const hist = loadHistory();
-  const ei = hist.findIndex(d => d.date === dateStr);
-  const totalMs = taskSnap.reduce((s, tk) => s + (tk.elapsed || 0), 0);
-  const entry = { date: dateStr, tasks: taskSnap, groups: groupSnap || [], totalMs };
-  if (ei >= 0) hist[ei] = entry; else hist.push(entry);
-  hist.sort((a, b) => b.date.localeCompare(a.date));
-  saveHistory(hist);
+// ── DAY CHANGE ──
+// Pure: splits a stored day at every midnight up to `now`. Returns the closed
+// days for the history and the tasks that wait for the "New day" answer.
+function closeDays(day, now) {
+  const today = dateKey(new Date(now)), closed = [], waiting = day.pendingDay;
+  const old = new Set(waiting ? waiting.tasks.map(tk => tk.id) : []);
+  const allGroups = mergeGroups(day.groups, waiting ? waiting.groups : []);
+  let cur = [...day.tasks, ...(waiting ? waiting.tasks : [])], date = day.date;
+  while (date < today) {
+    const first = date === day.date, end = keyToDate(date, 1).getTime();
+    const live = tk => tk.status === 'running' && tk.startedAt;
+    if (!first && !cur.some(live)) break;
+    const spent = tk => tk.elapsed + (live(tk) ? Math.max(0, end - tk.startedAt) : 0);
+    const snap = cur.filter(tk => live(tk) || (first && !old.has(tk.id)))
+      .map(tk => ({ ...tk, elapsed: spent(tk), status: live(tk) ? 'paused' : tk.status, startedAt: null }));
+    if (snap.length) closed.push({ date, tasks: snap, groups: allGroups, totalMs: snap.reduce((s, tk) => s + Math.max(0, tk.elapsed - (tk.carried || 0)), 0) });
+    cur = cur.map(tk => ({ ...tk, elapsed: spent(tk), carried: spent(tk), startedAt: live(tk) ? Math.max(tk.startedAt, end) : null }));
+    date = dateKey(keyToDate(date, 1));
+  }
+  return { closed, pendingDay: cur.length ? { from: waiting ? waiting.from : day.date, tasks: cur, groups: allGroups } : null };
+}
+let rollRetryAt = 0;
+function rollDay() {
+  if (gapSeen !== null || savedDate >= dateKey() || Date.now() < rollRetryAt) return;
+  if (syncState()) render();
+  if (savedDate >= dateKey()) return;
+  const r = closeDays({ date: savedDate, tasks, groups, pendingDay }, Date.now());
+  const dates = new Set(r.closed.map(d => d.date));
+  const hist = [...loadHistory().filter(d => !dates.has(d.date)), ...r.closed].sort((a, b) => b.date.localeCompare(a.date));
+  // Never drop the day unless it reached the history
+  if (r.closed.length && !saveHistory(hist)) { rollRetryAt = Date.now() + 60000; return; }
+  tasks = []; groups = []; savedDate = dateKey(); pendingDay = r.pendingDay;
+  editingTaskId = editingGroupId = null;
+  hideToast(); persistState(); render(); syncNewDayModal();
 }
 
-// ── CLEAR TODAY ── NEW
+function syncNewDayModal() {
+  if (!pendingDay) { closeModal('newDayOverlay'); return; }
+  while (modalStack.length && modalStack[modalStack.length - 1].id !== 'newDayOverlay') closeModal(modalStack[modalStack.length - 1].id);
+  document.getElementById('newDaySubtitle').textContent = `${t('prev-day')}: ${friendlyDateFromKey(pendingDay.from)}`;
+  document.getElementById('lbl-newday-live').hidden = !pendingDay.tasks.some(tk => tk.status === 'running');
+  document.getElementById('newDayDoneRow').hidden = !pendingDay.tasks.some(tk => tk.status === 'done');
+  document.getElementById('newDayIncludeDone').checked = false;
+  showNewDayStep(1);
+  openModal('newDayOverlay');
+}
+function showNewDayStep(n) {
+  document.getElementById('newDayStep1').hidden = n !== 1;
+  document.getElementById('newDayStep2').hidden = n !== 2;
+}
+// mode: 'fresh' | 'keep' | 'reset'. A running timer always continues, with today's time.
+function resolveNewDay(mode) {
+  const withDone = document.getElementById('newDayIncludeDone').checked;
+  commit(() => {
+    if (!pendingDay) return false;
+    const picked = pendingDay.tasks.filter(tk => tk.status === 'running' || (mode !== 'fresh' && (tk.status !== 'done' || withDone)))
+      .map(tk => {
+        const c = { ...tk, finishedAt: null };
+        if (mode !== 'keep') c.elapsed = c.carried = 0;
+        if (c.status !== 'running') c.status = c.elapsed ? 'paused' : 'idle';
+        return c;
+      });
+    tasks = [...tasks, ...picked];
+    const used = new Set(tasks.map(tk => tk.group));
+    groups = mergeGroups(groups, pendingDay.groups).filter(g => used.has(g.id));
+    pendingDay = null;
+  });
+  closeModal('newDayOverlay');
+}
+
+// ── TIMER LEFT RUNNING ──
+function askAboutGap() {
+  const live = runningTasks(); if (!live.length) return;
+  const seen = Math.max(+readKey(LS_SEEN) || 0, ...live.map(tk => tk.startedAt || 0));
+  const gap = Date.now() - seen;
+  if (gap < GAP_LIMIT) return;
+  gapSeen = seen;
+  document.getElementById('resumeSubtitle').textContent = live.map(tk => tk.title).join(', ');
+  document.getElementById('resumeBody').textContent = t('resume-body', { time: formatDuration(gap) });
+  document.getElementById('resumeAddBtn').textContent = t('resume-add', { time: formatDuration(gap) });
+  openModal('resumeOverlay');
+}
+function resolveGap(keepTime) {
+  if (!keepTime) runningTasks().forEach(tk => { stopClock(tk); tk.status = 'paused'; });
+  gapSeen = null;
+  closeModal('resumeOverlay');
+  persistState(); render(); tick();
+}
+
+// ── CLEAR TODAY ──
 function confirmClearToday() {
-  // Wipe tasks without saving to history
-  tasks = [];
-  groups = [];
-  saveToday({ date: savedDate, tasks: [], groups: [] });
-  render();
+  commit(() => { tasks = []; groups = []; });
   closeModal('confirmClearTodayOverlay');
-  closeModal('reportsOverlay');
 }
 
 // ── PDF ──
-function generatePDFForDay(dayTasks, dayDate, dayGroups) {
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-  const W = 210, M = 18; let y = 0;
-  const C = { blue: [26, 95, 168], blueMid: [45, 125, 210], bluePale: [220, 235, 250], text: [26, 37, 53], muted: [107, 130, 160], white: [255, 255, 255], green: [26, 158, 92], border: [200, 212, 224], surface: [248, 251, 254] };
-  const L = LANGS[currentLang];
-  const dl = dayDate ? friendlyDateFromKey(dayDate) : friendlyDate();
-  doc.setFillColor(...C.blue); doc.rect(0, 0, W, 24, 'F');
-  doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text('DOYOURSTUFF', M, 14);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.text(L['pdf-daily-label'], W - M, 11, { align: 'right' });
-  doc.setFontSize(7); doc.setTextColor(200, 220, 240); doc.text(dl, W - M, 18, { align: 'right' });
-  doc.setFillColor(...C.blueMid); doc.rect(0, 24, W, 2, 'F'); y = 34;
-  const total = dayTasks.reduce((s, tk) => s + (tk.elapsed || 0), 0);
-  const sv = [String(dayTasks.length), String(dayTasks.filter(tk => tk.status === 'done').length), String(dayTasks.filter(tk => tk.status === 'running' || tk.status === 'paused').length), formatTimeFull(total)];
-  const bw = (W - M * 2 - 9) / 4;
-  sv.forEach((v, i) => { const x = M + i * (bw + 3); doc.setFillColor(...C.white); doc.setDrawColor(...C.border); doc.setLineWidth(0.3); doc.rect(x, y, bw, 22, 'FD'); doc.setFillColor(...C.bluePale); doc.rect(x, y, bw, 6, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.setTextColor(...C.blue); doc.text(v, x + bw / 2, y + 16, { align: 'center' }); doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(...C.muted); doc.text(L['pdf-stats'][i], x + bw / 2, y + 20, { align: 'center' }); });
-  y += 30;
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...C.muted); doc.text(L['pdf-task-detail'], M, y); y += 5;
+let jsPDFLoading = null;
+function loadJsPDF() {
+  if (window.jspdf) return Promise.resolve();
+  return jsPDFLoading ??= new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = '/vendor/jspdf.umd.min.js';
+    s.onload = ok; s.onerror = () => { jsPDFLoading = null; s.remove(); fail(new Error('jsPDF')); };
+    document.head.appendChild(s);
+  });
+}
+async function downloadPDF(dayTasks, dayDate, dayGroups) {
+  try { await loadJsPDF(); buildPDF(dayTasks, dayDate, dayGroups).save(`dys-report-${dayDate}.pdf`); }
+  catch (e) { console.error(e); showToast(t('toast-pdf-error')); }
+}
 
-  const pdfGroups = [];
-  const usedGidsP = [...new Set(dayTasks.map(tk => tk.group).filter(Boolean))];
-  const gRef = dayGroups || groups;
-  const orderedGP = gRef.filter(g => usedGidsP.includes(g.id));
-  for (const g of orderedGP) {
-    const gt = dayTasks.filter(tk => tk.group === g.id);
-    if (gt.length) pdfGroups.push({ name: g.name, tasks: gt });
-  }
-  const ungroupedP = dayTasks.filter(tk => !tk.group);
-  if (ungroupedP.length) pdfGroups.push({ name: null, tasks: ungroupedP });
-  if (!pdfGroups.length) pdfGroups.push({ name: null, tasks: dayTasks });
+function buildPDF(dayTasks, dayDate, dayGroups) {
+  const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const W = 210, M = 18, R = W - M, BOTTOM = 278;
+  const INK = [20, 21, 26], MUTED = [90, 94, 105], LINE = [221, 224, 229], NOW = [255, 208, 0];
+  const L = LANGS[currentLang], dl = friendlyDateFromKey(dayDate);
+  let y = 0;
+  const font = (size, style, color) => { doc.setFont('helvetica', style); doc.setFontSize(size); doc.setTextColor(...color); };
+  const need = h => { if (y + h > BOTTOM) { doc.addPage(); y = 20; } };
 
-  let rowGlobal = 0;
-  function drawPdfTaskRow(task) {
-    if (y > 265) { doc.addPage(); y = 20; rowGlobal = 0; }
-    const rh = 9;
-    doc.setFillColor(...(rowGlobal % 2 === 0 ? C.white : C.surface)); doc.setDrawColor(...C.border); doc.setLineWidth(0.15); doc.rect(M, y, W - M * 2, rh, 'FD');
-    const sc = { idle: C.muted, running: C.green, paused: C.blueMid, done: [180, 195, 210] }[task.status] || C.muted;
-    doc.setFillColor(...sc); doc.rect(M, y, 3, rh, 'F');
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...C.text);
-    doc.text(task.title.length > 58 ? task.title.slice(0, 55) + '...' : task.title, M + 7, y + rh / 2 + 1);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(6); doc.setTextColor(...sc); doc.text(L.statusLabel[task.status] || task.status, M + 115, y + rh / 2 + 1);
-    doc.setFont('courier', 'normal'); doc.setFontSize(8); doc.setTextColor(...C.blue); doc.text(task.status === 'idle' ? '—' : formatTimeFull(task.elapsed || 0), W - M - 4, y + rh / 2 + 1, { align: 'right' });
-    y += rh; rowGlobal++;
-  }
-
-  if (!dayTasks.length) {
-    doc.setFillColor(...C.blue); doc.rect(M, y, W - M * 2, 8, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(255, 255, 255);
-    doc.text(L['pdf-task-col'], M + 10, y + 5.5); doc.text(L['pdf-status-col'], M + 115, y + 5.5); doc.text(L['pdf-time-col'], W - M - 4, y + 5.5, { align: 'right' }); y += 8;
-    doc.setFillColor(...C.surface); doc.rect(M, y, W - M * 2, 12, 'F'); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...C.muted); doc.text(L['pdf-no-tasks'], M + (W - M * 2) / 2, y + 8, { align: 'center' }); y += 12;
-  } else {
-    for (const grp of pdfGroups) {
-      if (grp.name) {
-        if (y > 265) { doc.addPage(); y = 20; }
-        doc.setFillColor(...C.bluePale); doc.setDrawColor(...C.border); doc.setLineWidth(0.15); doc.rect(M, y, W - M * 2, 7, 'FD');
-        doc.setFillColor(...C.blueMid); doc.rect(M, y, 3, 7, 'F');
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(...C.blue);
-        doc.text(grp.name.toUpperCase(), M + 7, y + 5); y += 7;
-      } else {
-        doc.setFillColor(...C.blue); doc.rect(M, y, W - M * 2, 8, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(255, 255, 255);
-        doc.text(L['pdf-task-col'], M + 10, y + 5.5); doc.text(L['pdf-status-col'], M + 115, y + 5.5); doc.text(L['pdf-time-col'], W - M - 4, y + 5.5, { align: 'right' }); y += 8;
-      }
-      if (grp.name) {
-        doc.setFillColor(...C.blue); doc.rect(M, y, W - M * 2, 7, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(6); doc.setTextColor(255, 255, 255);
-        doc.text(L['pdf-task-col'], M + 10, y + 4.5); doc.text(L['pdf-status-col'], M + 115, y + 4.5); doc.text(L['pdf-time-col'], W - M - 4, y + 4.5, { align: 'right' }); y += 7;
-      }
-      grp.tasks.forEach(task => drawPdfTaskRow(task));
-      y += 2;
+  // The built-in PDF fonts only cover Western characters. Anything else (emoji,
+  // Japanese, Cyrillic...) is drawn by the browser and placed as an image.
+  const WESTERN = /^[\x20-\x7E\u00A0-\u00FF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]*$/;
+  function text(str, x, base, size, style, color, maxW) {
+    font(size, style, color);
+    const mm = size * 0.3528, chars = [...str];
+    if (WESTERN.test(str)) {
+      while (chars.length && doc.getTextWidth(chars.join('') + (chars.length < [...str].length ? '…' : '')) > maxW) chars.pop();
+      doc.text(chars.length < [...str].length ? chars.join('').trimEnd() + '…' : str, x, base);
+      return;
     }
+    const PX = 12, cv = document.createElement('canvas'), cx = cv.getContext('2d');
+    const css = `${style === 'bold' ? 700 : 400} ${mm * PX}px Helvetica, Arial, sans-serif`;
+    cx.font = css;
+    let s = str;
+    while (chars.length && cx.measureText(s).width > maxW * PX) { chars.pop(); s = chars.join('') + '…'; }
+    cv.width = Math.ceil(cx.measureText(s).width) + 4; cv.height = Math.ceil(mm * PX * 1.5);
+    cx.font = css; cx.fillStyle = `rgb(${color})`; cx.textBaseline = 'alphabetic';
+    cx.fillText(s, 0, mm * PX * 1.1);
+    doc.addImage(cv.toDataURL('image/png'), 'PNG', x, base - mm * 1.1, cv.width / PX, cv.height / PX);
   }
-  y += 3; doc.setFillColor(...C.bluePale); doc.setDrawColor(...C.blueMid); doc.setLineWidth(0.5); doc.rect(M, y, W - M * 2, 11, 'FD');
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...C.blue); doc.text(L['pdf-total-row'], M + 7, y + 7.5);
-  doc.setFont('courier', 'bold'); doc.setFontSize(11); doc.text(formatTimeFull(total), W - M - 4, y + 7.5, { align: 'right' });
-  for (let p = 1; p <= doc.getNumberOfPages(); p++) { doc.setPage(p); doc.setFillColor(...C.blue); doc.rect(0, 287, W, 10, 'F'); doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.text('DOYOURSTUFF.COM', M, 293); doc.text(`${L['pdf-generated']}: ${dl}`, W - M, 293, { align: 'right' }); }
-  doc.save(`dys-report-${dayDate || dateKey()}.pdf`);
+
+  // Header with the logo
+  doc.setFillColor(...NOW); doc.setDrawColor(...INK); doc.setLineWidth(1); doc.circle(M + 5.5, 21, 5.2, 'FD');
+  doc.setLineCap('round'); doc.setLineJoin('round'); doc.setLineWidth(1.15);
+  doc.lines([[1.8, 1.8], [2.5, -3.5]], M + 3.4, 20.6, [1, 1], 'S');
+  font(15, 'bold', INK); doc.text('DoYourStuff', M + 14, 23);
+  font(9, 'normal', MUTED); doc.text(L['pdf-daily-label'], R, 19.5, { align: 'right' });
+  font(9, 'bold', INK); doc.text(dl, R, 24, { align: 'right' });
+
+  // Total
+  const ms = tk => Math.max(0, (tk.elapsed || 0) - (tk.carried || 0));
+  const total = dayTasks.reduce((s, tk) => s + ms(tk), 0);
+  font(9, 'normal', MUTED); doc.text(L['pdf-total-row'], M, 42);
+  font(40, 'bold', INK); doc.text(formatTimeFull(total), M - 0.6, 57);
+  const count = (...st) => dayTasks.filter(tk => st.includes(tk.status)).length;
+  const stats = [[dayTasks.length, 'lbl-total'], [count('done'), 'lbl-done'], [count('idle', 'paused', 'running'), 'pdf-open']];
+  let sy = 46;
+  stats.forEach(([n, k]) => { font(10, 'bold', INK); doc.text(String(n), R - 26, sy, { align: 'right' }); font(10, 'normal', MUTED); doc.text(L[k], R - 24, sy); sy += 5.5; });
+
+  // Day strip, as on screen
+  y = 64;
+  const timed = dayTasks.filter(tk => ms(tk) > 0), usable = (W - M * 2) - Math.max(0, timed.length - 1) * 0.6;
+  let sx = M;
+  timed.forEach((tk, i) => { const w = usable * ms(tk) / total; doc.setFillColor(...(i % 2 ? MUTED : INK)); doc.rect(sx, y, w, 4, 'F'); sx += w + 0.6; });
+  y = 80;
+
+  if (!dayTasks.length) { font(10, 'normal', MUTED); doc.text(L['no-tasks'], M, y); }
+  const sections = dayGroups.map(g => ({ name: groupLabel(g), tasks: dayTasks.filter(tk => tk.group === g.id) }));
+  const known = new Set(dayGroups.map(g => g.id));
+  sections.push({ name: t('lbl-no-group'), tasks: dayTasks.filter(tk => !known.has(tk.group)) });
+  for (const sec of sections.filter(s => s.tasks.length)) {
+    need(22); // a group title never sits alone at the bottom of a page
+    text(sec.name, M, y, 12, 'bold', INK, 125);
+    font(10, 'bold', INK); doc.text(formatTimeFull(sec.tasks.reduce((s, tk) => s + ms(tk), 0)), R, y, { align: 'right' });
+    doc.setDrawColor(...INK); doc.setLineWidth(0.5); doc.line(M, y + 2.5, R, y + 2.5); y += 2.5;
+    for (const tk of sec.tasks) {
+      need(9);
+      text(tk.title, M, y + 6, 10, 'normal', INK, 112);
+      font(9, 'normal', MUTED); doc.text(L.statusLabel[tk.status] || '', M + 118, y + 6);
+      font(10, 'normal', INK); doc.text(tk.status === 'idle' ? '—' : formatTimeFull(ms(tk)), R, y + 6, { align: 'right' });
+      doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.line(M, y + 9, R, y + 9); y += 9;
+    }
+    y += 10;
+  }
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p); font(8, 'normal', MUTED);
+    doc.text('doyourstuff.com', M, 288); doc.text(`${p} / ${pages}`, R, 288, { align: 'right' });
+  }
+  return doc;
+}
+
+// ── SUMMARY BY GROUP ──
+let sumPeriod = 'week', sumOffset = 0;
+function summaryRange() {
+  const n = new Date();
+  if (sumPeriod === 'all') return ['0000-00-00', '9999-99-99'];
+  if (sumPeriod === 'month') return [new Date(n.getFullYear(), n.getMonth() + sumOffset, 1), new Date(n.getFullYear(), n.getMonth() + sumOffset + 1, 0)].map(dateKey);
+  const monday = n.getDate() - (n.getDay() + 6) % 7 + sumOffset * 7;
+  return [new Date(n.getFullYear(), n.getMonth(), monday), new Date(n.getFullYear(), n.getMonth(), monday + 6)].map(dateKey);
+}
+function daysInRange() {
+  const [from, to] = summaryRange();
+  const all = loadHistory().filter(d => d.date !== savedDate);
+  if (tasks.length) all.push({ date: savedDate, tasks: snapshotToday(), groups });
+  return all.filter(d => d.date >= from && d.date <= to).sort((a, b) => a.date.localeCompare(b.date));
+}
+function taskGroupName(day, tk) { return groupLabel((day.groups || []).find(g => g.id === tk.group)); }
+function renderSummary() {
+  const [from, to] = summaryRange(), days = daysInRange(), byGroup = new Map();
+  days.forEach(d => d.tasks.forEach(tk => { const n = taskGroupName(d, tk); byGroup.set(n, (byGroup.get(n) || 0) + dayMs(tk)); }));
+  const rows = [...byGroup].filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
+  const total = rows.reduce((s, r) => s + r[1], 0);
+  const short = k => keyToDate(k).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
+  document.getElementById('summaryRange').textContent = sumPeriod === 'all' ? t('all-time') : sumPeriod === 'month' ? friendlyMonth(from) : `${short(from)} – ${short(to)}`;
+  document.querySelectorAll('[data-period]').forEach(b => { const on = b.dataset.period === sumPeriod; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  document.getElementById('summaryPrev').disabled = sumPeriod === 'all';
+  document.getElementById('summaryNext').disabled = sumPeriod === 'all' || sumOffset >= 0;
+  document.getElementById('summaryCsvBtn').disabled = !days.length;
+  document.getElementById('summaryBody').innerHTML = !rows.length ? `<div class="report-no-history">${t('summary-empty')}</div>`
+    : `<div class="summary-total"><b>${formatTimeFull(total)}</b><span>${days.length} ${t(days.length === 1 ? 'day' : 'days')}</span></div>`
+    + rows.map(([name, v]) => `<div class="summary-row"><div class="summary-row-label"><span>${escHtml(name)}</span><span>${formatTimeFull(v)} · ${Math.round(v / total * 100)}%</span></div><div class="summary-bar"><i style="width:${v / rows[0][1] * 100}%"></i></div></div>`).join('');
+}
+function exportCSV() {
+  // A leading quote stops spreadsheets from running a title as a formula
+  const cell = v => { let s = String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const rows = [t('csv-head')];
+  const days = daysInRange();
+  days.forEach(d => d.tasks.forEach(tk => rows.push([d.date, taskGroupName(d, tk), tk.title, tSt(tk.status), formatTimeFull(dayMs(tk)), Math.round(dayMs(tk) / 1000)])));
+  downloadFile(`dys-${days[0].date}_${days[days.length - 1].date}.csv`, 'text/csv;charset=utf-8', '\uFEFF' + rows.map(r => r.map(cell).join(',')).join('\r\n'));
+}
+
+// ── BACKUP ──
+function exportBackup() {
+  const today = { date: savedDate, tasks: snapshotToday().map(tk => ({ ...tk, status: tk.status === 'running' ? 'paused' : tk.status })), groups };
+  downloadFile(`dys-backup-${dateKey()}.json`, 'application/json', JSON.stringify({ app: 'doyourstuff', version: 1, today, history: loadHistory() }));
+}
+// Rebuild every field: the file may have been edited, and ids end up in markup
+function cleanDay(d) {
+  if (!d || !/^\d{4}-\d\d-\d\d$/.test(d.date) || !Array.isArray(d.tasks)) return null;
+  const num = v => Number.isFinite(v) && v >= 0 ? v : 0, isId = v => Number.isSafeInteger(v) && v > 0;
+  const list = d.tasks.filter(x => x && isId(x.id)).map(x => ({
+    id: x.id, title: String(x.title ?? '').slice(0, 80),
+    status: ['idle', 'paused', 'done'].includes(x.status) ? x.status : 'paused',
+    elapsed: num(x.elapsed), carried: Math.min(num(x.carried), num(x.elapsed)), startedAt: null,
+    createdAt: num(x.createdAt) || x.id, finishedAt: num(x.finishedAt) || null, group: isId(x.group) ? x.group : null
+  }));
+  const grps = (Array.isArray(d.groups) ? d.groups : []).filter(g => g && isId(g.id)).map(g => ({ id: g.id, name: String(g.name ?? '').slice(0, 40), ...(g.isDefault ? { isDefault: true } : {}) }));
+  return { date: d.date, tasks: list, groups: grps, totalMs: list.reduce((s, x) => s + dayMs(x), 0) };
+}
+// Adds what is missing and never overwrites what is already here
+async function importBackup(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
+  if (!data || data.app !== 'doyourstuff' || !Array.isArray(data.history)) { showToast(t('toast-import-bad')); return; }
+  syncState();
+  const today = cleanDay(data.today), hist = loadHistory();
+  const have = new Set(hist.map(d => d.date));
+  const incoming = [...data.history.map(cleanDay), today].filter(d => {
+    if (!d || !d.tasks.length || d.date >= savedDate || have.has(d.date)) return false;
+    have.add(d.date); return true;
+  });
+  if (incoming.length && !saveHistory([...hist, ...incoming].sort((a, b) => b.date.localeCompare(a.date)))) return;
+  let added = [];
+  if (today && today.date === savedDate) commit(() => {
+    added = today.tasks.filter(x => !findTask(x.id));
+    if (!added.length) return false;
+    const from = today.groups.find(g => g.isDefault), here = groups.find(g => g.isDefault);
+    if (from && here && from.id !== here.id) {
+      added.forEach(x => { if (x.group === from.id) x.group = here.id; });
+      today.groups = today.groups.filter(g => g !== from);
+    }
+    groups = mergeGroups(groups, today.groups);
+    added.forEach(x => { if (!groups.some(g => g.id === x.group)) x.group = null; });
+    tasks = [...tasks, ...added];
+  });
+  refreshReports();
+  showToast(t('toast-imported', { days: incoming.length, tasks: added.length }));
 }
 
 // ── REPORTS MODAL ──
-function openReports() {
-  pauseAllRunning();
+function refreshReports() {
   document.getElementById('reportTodayDate').textContent = friendlyDate();
   document.getElementById('reportTodayTime').textContent = formatTimeFull(getTotalElapsed());
-  const todaySnap = tasks.map(tk => ({ ...tk, elapsed: getElapsed(tk) }));
-  document.getElementById('reportTodayTasks').innerHTML = renderReportTaskList(todaySnap);
-  // Wire today PDF button
-  const todayPdfBtn = document.getElementById('reportTodayPdfBtn');
-  if (todayPdfBtn) { todayPdfBtn.onclick = () => generatePDFForDay(todaySnap, dateKey(), groups); }
-  // Update clear-day button label (in case lang changed)
-  const cdBtn = document.getElementById('reportTodayClearBtn');
-  if (cdBtn) cdBtn.textContent = t('lbl-clear-day-btn');
-
-  const hist = loadHistory();
-  const histEl = document.getElementById('reportHistory');
-  if (!hist.length) { histEl.innerHTML = `<div class="report-no-history">${t('no-history')}</div>`; }
-  else {
-    const byMonth = {};
-    hist.forEach(d => { const mk = monthKey(d.date); if (!byMonth[mk]) byMonth[mk] = []; byMonth[mk].push(d); });
-    let hhtml = '';
-    Object.keys(byMonth).sort((a, b) => b.localeCompare(a)).forEach(mk => {
-      hhtml += `<div class="report-month-divider">${friendlyMonth(mk)}</div>`;
-      byMonth[mk].forEach(d => {
-        hhtml += `<div class="report-day-row"><div class="report-day-info"><div class="report-day-date">${friendlyDateFromKey(d.date)}</div><div class="report-day-meta">${d.tasks.length} ${t('report-tasks')} &nbsp;·&nbsp; ${formatTimeFull(d.totalMs || 0)}</div></div><div class="report-day-actions"><button class="report-action-btn" onclick="openDayReport('${d.date}')">${ic('eye')}${t('btn-view-report')}</button><button class="report-action-btn primary" onclick="downloadHistoryPDF('${d.date}')">${ic('download')}PDF</button></div></div>`;
-      });
-    });
-    histEl.innerHTML = hhtml;
-  }
+  document.getElementById('reportTodayTasks').innerHTML = renderReportTaskList(snapshotToday());
+  let month = '';
+  document.getElementById('reportHistory').innerHTML = loadHistory().map(d => {
+    const mk = monthKey(d.date), head = mk === month ? '' : `<div class="report-month-divider">${friendlyMonth(mk)}</div>`;
+    month = mk;
+    return `${head}<div class="report-day-row"><div class="report-day-info"><div class="report-day-date">${friendlyDateFromKey(d.date)}</div><div class="report-day-meta">${d.tasks.length} ${t('lbl-total')} · ${formatTimeFull(d.totalMs || 0)}</div></div><div class="report-day-actions"><button class="report-action-btn" onclick="openDayReport('${d.date}')">${ic('eye')}${t('btn-view-report')}</button><button class="report-action-btn" onclick="downloadHistoryPDF('${d.date}')">${ic('download')}PDF</button></div></div>`;
+  }).join('') || `<div class="report-no-history">${t('no-history')}</div>`;
+  renderSummary();
+}
+function openReports() {
+  syncState(); render();
+  sumOffset = 0;
+  refreshReports();
   openModal('reportsOverlay');
 }
-
-function renderReportTaskList(taskList) {
-  if (!taskList.length) return `<div class="report-no-history">${t('no-tasks')}</div>`;
-  return taskList.map(tk => `<div class="modal-summary-item"><div class="modal-task-name">${escHtml(tk.title)}</div><div class="modal-task-status" data-status="${tk.status}">${tSt(tk.status)}</div><div class="modal-task-time">${tk.status === 'idle' ? '—' : formatTimeFull(tk.elapsed || 0)}</div></div>`).join('');
+function renderReportTaskList(list) {
+  if (!list.length) return `<div class="report-no-history">${t('no-tasks')}</div>`;
+  return list.map(tk => `<div class="modal-summary-item"><div class="modal-task-name">${escHtml(tk.title)}</div><div class="modal-task-status" data-status="${tk.status}">${tSt(tk.status)}</div><div class="modal-task-time">${tk.status === 'idle' ? '—' : formatTimeFull(dayMs(tk))}</div></div>`).join('');
 }
-
 function openDayReport(dateStr) {
-  const hist = loadHistory(); const day = hist.find(d => d.date === dateStr); if (!day) return;
+  const day = loadHistory().find(d => d.date === dateStr); if (!day) return;
   viewingDayKey = dateStr;
   document.getElementById('dayReportTitle').textContent = friendlyDateFromKey(dateStr);
-  document.getElementById('dayReportSubtitle').textContent = `${day.tasks.length} ${t('report-tasks')} · ${formatTimeFull(day.totalMs || 0)}`;
+  document.getElementById('dayReportSubtitle').textContent = `${day.tasks.length} ${t('lbl-total')} · ${formatTimeFull(day.totalMs || 0)}`;
   document.getElementById('dayReportContent').innerHTML = renderReportTaskList(day.tasks);
-  closeModal('reportsOverlay'); openModal('dayReportOverlay');
+  openModal('dayReportOverlay');
 }
-function downloadHistoryPDF(dateStr) { const hist = loadHistory(); const day = hist.find(d => d.date === dateStr); if (!day) return; generatePDFForDay(day.tasks, dateStr, day.groups || []); }
+function downloadHistoryPDF(dateStr) { const day = loadHistory().find(d => d.date === dateStr); if (day) return downloadPDF(day.tasks, dateStr, day.groups || []); }
 
-// ── MODAL HELPERS ──
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function backdropClose(oid) { document.getElementById(oid).addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(oid); }); }
-
-// ── NEW DAY ──
-function checkNewDay() {
-  const stored = loadToday(); const today = dateKey();
-  if (!stored || !stored.tasks || !stored.tasks.length) { savedDate = today; return; }
-  if (stored.date === today) { tasks = stored.tasks.map(tk => ({ ...tk, startedAt: tk.status === 'running' ? Date.now() : null })); groups = stored.groups || []; savedDate = today; return; }
-  savedDate = today;
-  const prevSnap = stored.tasks.map(tk => ({ ...tk, startedAt: null }));
-  saveDayToHistory(stored.date, prevSnap, stored.groups || []);
-  window._prevTasks = stored.tasks; window._prevGroups = stored.groups || [];
-  document.getElementById('newDaySubtitle').textContent = `${t('prev-day')}: ${stored.date}`;
-  document.getElementById('newDayStep1').style.display = '';
-  document.getElementById('newDayStep2').style.display = 'none';
-  openModal('newDayOverlay');
+// ── MODALS ──
+// Open modals stack; only the top one reacts to Escape and Tab.
+const MUST_ANSWER = ['newDayOverlay', 'resumeOverlay'];
+const modalStack = [];
+function openModal(id) {
+  if (modalStack.some(m => m.id === id)) return;
+  const el = document.activeElement, box = el && el.closest && el.closest('[data-box]');
+  modalStack.push({ id, opener: el, spot: box && { box: box.dataset.box, idx: [...box.querySelectorAll('button')].indexOf(el) } });
+  const overlay = document.getElementById(id);
+  overlay.style.zIndex = 1000 + modalStack.length;
+  overlay.classList.add('open');
+  const dialog = overlay.querySelector('.modal');
+  dialog.scrollTop = 0; dialog.focus();
 }
-function newDayFresh() { tasks = []; groups = []; saveToday({ date: savedDate, tasks: [], groups: [] }); render(); closeModal('newDayOverlay'); }
-function newDayCarry() { document.getElementById('newDayStep1').style.display = 'none'; document.getElementById('newDayStep2').style.display = ''; }
-function newDayKeepTimes() { tasks = (window._prevTasks || []).map(tk => ({ ...tk, status: tk.status === 'running' ? 'paused' : tk.status, startedAt: null })); groups = window._prevGroups || []; persistState(); render(); closeModal('newDayOverlay'); }
-function newDayResetTimes() { tasks = (window._prevTasks || []).map(tk => ({ ...tk, status: (tk.status === 'done' || tk.status === 'running') ? 'idle' : tk.status, elapsed: 0, startedAt: null, finishedAt: null })); groups = window._prevGroups || []; persistState(); render(); closeModal('newDayOverlay'); }
-
-// ── RECHECK DAY ON TAB FOCUS ──
-function recheckDay() {
-  const today = dateKey();
-  if (today !== savedDate) {
-    pauseAllRunning();
-    persistState();
-    const stored = loadToday();
-    if (stored && stored.tasks && stored.tasks.length) {
-      savedDate = today;
-      const prevSnap = stored.tasks.map(tk => ({ ...tk, startedAt: null }));
-      saveDayToHistory(stored.date, prevSnap, stored.groups || []);
-      window._prevTasks = stored.tasks;
-      window._prevGroups = stored.groups || [];
-      document.getElementById('newDaySubtitle').textContent = `${t('prev-day')}: ${stored.date}`;
-      document.getElementById('newDayStep1').style.display = '';
-      document.getElementById('newDayStep2').style.display = 'none';
-      openModal('newDayOverlay');
-    } else {
-      savedDate = today;
-      saveToday({ date: today, tasks: [], groups: [] });
-    }
-  }
+function closeModal(id) {
+  const i = modalStack.findIndex(m => m.id === id); if (i < 0) return;
+  const [m] = modalStack.splice(i, 1);
+  document.getElementById(id).classList.remove('open');
+  if (m.opener && m.opener.isConnected) m.opener.focus({ preventScroll: true }); else if (m.spot) focusSpot(m.spot);
 }
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') recheckDay();
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  const dialog = overlay.querySelector('.modal');
+  dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-modal', 'true'); dialog.tabIndex = -1;
+  dialog.setAttribute('aria-labelledby', dialog.querySelector('.modal-title').id);
+  if (!MUST_ANSWER.includes(overlay.id)) overlay.addEventListener('mousedown', e => { if (e.target === overlay) { e.preventDefault(); closeModal(overlay.id); } });
 });
-window.addEventListener('focus', recheckDay);
-
-// ── BEFOREUNLOAD ──
-window.addEventListener('beforeunload', e => {
-  if (tasks.some(tk => tk.status === 'running')) {
-    pauseAllRunning(); persistState();
-    const msg = t('beforeunload'); e.preventDefault(); e.returnValue = msg; return msg;
-  }
+document.addEventListener('keydown', e => {
+  const top = modalStack[modalStack.length - 1]; if (!top) return;
+  if (e.key === 'Escape' && !MUST_ANSWER.includes(top.id)) { e.preventDefault(); closeModal(top.id); }
+  if (e.key !== 'Tab') return;
+  const dialog = document.querySelector(`#${top.id} .modal`);
+  const items = [...dialog.querySelectorAll('button,input,a[href]')].filter(x => !x.disabled && x.offsetParent);
+  if (!items.length) { e.preventDefault(); return; }
+  const first = items[0], last = items[items.length - 1], at = document.activeElement;
+  if (e.shiftKey && (at === first || at === dialog)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (at === last || !dialog.contains(at))) { e.preventDefault(); first.focus(); }
 });
 
 // ── EVENTS ──
-document.getElementById('addBtn').addEventListener('click', () => { const i = document.getElementById('taskInput'), v = i.value.trim(); if (!v) return; addTask(v); i.value = ''; i.focus(); });
-document.getElementById('taskInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('addBtn').click(); });
-document.getElementById('reportsBtn').addEventListener('click', openReports);
-document.getElementById('aboutBtn').addEventListener('click', () => openModal('aboutOverlay'));
-document.getElementById('privacyBtn').addEventListener('click', () => openModal('privacyOverlay'));
-document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-document.getElementById('reportsCloseBtn').addEventListener('click', () => closeModal('reportsOverlay'));
-document.getElementById('reportsClearHistoryBtn').addEventListener('click', () => openModal('confirmClearHistoryOverlay'));
+const on = (id, fn, type = 'click') => document.getElementById(id).addEventListener(type, fn);
+on('addBtn', () => { const i = document.getElementById('taskInput'), v = i.value.trim(); if (v) { addTask(v); i.value = ''; } i.focus(); });
+on('taskInput', e => { if (e.key === 'Enter' && !e.isComposing) document.getElementById('addBtn').click(); }, 'keydown');
+on('themeToggleBtn', toggleTheme);
+on('reportsBtn', openReports);
+on('aboutBtn', () => openModal('aboutOverlay'));
+on('privacyBtn', () => openModal('privacyOverlay'));
+on('aboutCloseBtn', () => closeModal('aboutOverlay'));
+on('privacyCloseBtn', () => closeModal('privacyOverlay'));
+on('reportsCloseBtn', () => closeModal('reportsOverlay'));
+on('reportTodayPdfBtn', () => downloadPDF(snapshotToday(), savedDate, groups));
+on('reportTodayClearBtn', () => { closeModal('reportsOverlay'); openModal('confirmClearTodayOverlay'); });
+on('confirmClearTodayYes', confirmClearToday);
+on('confirmClearTodayNo', () => { closeModal('confirmClearTodayOverlay'); openReports(); });
+on('reportsClearHistoryBtn', () => openModal('confirmClearHistoryOverlay'));
+on('confirmClearHistoryYes', () => { saveHistory([]); try { localStorage.removeItem(LS_HIST + '_corrupt'); } catch (e) { } closeModal('confirmClearHistoryOverlay'); refreshReports(); });
+on('confirmClearHistoryNo', () => closeModal('confirmClearHistoryOverlay'));
+on('dayReportDownloadBtn', () => downloadHistoryPDF(viewingDayKey));
+on('dayReportCloseBtn', () => closeModal('dayReportOverlay'));
+document.querySelectorAll('[data-period]').forEach(b => b.addEventListener('click', () => { sumPeriod = b.dataset.period; sumOffset = 0; renderSummary(); }));
+on('summaryPrev', () => { sumOffset--; renderSummary(); });
+on('summaryNext', () => { sumOffset++; renderSummary(); });
+on('summaryCsvBtn', exportCSV);
+on('backupExportBtn', exportBackup);
+on('backupImportBtn', () => document.getElementById('backupFile').click());
+on('backupFile', async e => { const f = e.target.files[0]; if (f) await importBackup(f); e.target.value = ''; }, 'change');
+on('groupCreateBtn', createAndAssignGroup);
+on('groupNameInput', e => { if (e.key === 'Enter') createAndAssignGroup(); }, 'keydown');
+on('groupRemoveBtn', () => assignGroup(null));
+on('groupCancelBtn', () => closeModal('groupOverlay'));
+on('editTimeSaveBtn', saveEditTime);
+on('editTimeCancelBtn', () => closeModal('editTimeOverlay'));
+on('editTimeInput', e => { if (e.key === 'Enter') { e.preventDefault(); saveEditTime(); } }, 'keydown');
+on('newDayFreshBtn', () => resolveNewDay('fresh'));
+on('newDayCarryBtn', () => { showNewDayStep(2); document.querySelector('#newDayOverlay .modal').focus(); });
+on('newDayKeepTimesBtn', () => resolveNewDay('keep'));
+on('newDayResetTimesBtn', () => resolveNewDay('reset'));
+on('resumeAddBtn', () => resolveGap(true));
+on('resumeStopBtn', () => resolveGap(false));
 
-// Clear today button
-document.getElementById('reportTodayClearBtn').addEventListener('click', () => {
-  // Populate body text (multiline with line breaks)
-  const bodyEl = document.getElementById('lbl-clear-day-body');
-  if (bodyEl) bodyEl.innerHTML = t('lbl-clear-day-body').replace(/\n\n/g, '<br><br>');
-  closeModal('reportsOverlay');
-  openModal('confirmClearTodayOverlay');
+function refreshFromOtherTabs() { if (syncState()) render(); tick(); }
+window.addEventListener('storage', e => {
+  if (e.key === LS_TODAY || e.key === null) refreshFromOtherTabs();
+  if ((e.key === LS_HIST || e.key === LS_TODAY) && modalStack.some(m => m.id === 'reportsOverlay')) refreshReports();
 });
-// Clear today confirm/cancel
-document.getElementById('confirmClearTodayYes').addEventListener('click', confirmClearToday);
-document.getElementById('confirmClearTodayNo').addEventListener('click', () => {
-  closeModal('confirmClearTodayOverlay');
-  openModal('reportsOverlay');
-});
-backdropClose('confirmClearTodayOverlay');
-
-backdropClose('reportsOverlay');
-document.getElementById('dayReportDownloadBtn').addEventListener('click', () => { if (viewingDayKey) downloadHistoryPDF(viewingDayKey); });
-document.getElementById('dayReportCloseBtn').addEventListener('click', () => { closeModal('dayReportOverlay'); openModal('reportsOverlay'); });
-backdropClose('dayReportOverlay');
-document.getElementById('confirmClearHistoryYes').addEventListener('click', () => { saveHistory([]); closeModal('confirmClearHistoryOverlay'); openReports(); });
-document.getElementById('confirmClearHistoryNo').addEventListener('click', () => closeModal('confirmClearHistoryOverlay'));
-backdropClose('confirmClearHistoryOverlay');
-document.getElementById('confirmDeleteYes').addEventListener('click', confirmDeleteTask);
-document.getElementById('confirmDeleteNo').addEventListener('click', () => { pendingDeleteId = null; closeModal('confirmDeleteOverlay'); });
-backdropClose('confirmDeleteOverlay');
-document.getElementById('groupCreateBtn').addEventListener('click', createAndAssignGroup);
-document.getElementById('groupNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') createAndAssignGroup(); });
-document.getElementById('groupRemoveBtn').addEventListener('click', removeTaskGroup);
-document.getElementById('groupCancelBtn').addEventListener('click', () => closeModal('groupOverlay'));
-backdropClose('groupOverlay');
-document.getElementById('newDayFreshBtn').addEventListener('click', newDayFresh);
-document.getElementById('newDayCarryBtn').addEventListener('click', newDayCarry);
-document.getElementById('newDayKeepTimesBtn').addEventListener('click', newDayKeepTimes);
-document.getElementById('newDayResetTimesBtn').addEventListener('click', newDayResetTimes);
-document.getElementById('aboutCloseBtn').addEventListener('click', () => closeModal('aboutOverlay'));
-document.getElementById('privacyCloseBtn').addEventListener('click', () => closeModal('privacyOverlay'));
-backdropClose('aboutOverlay');
-backdropClose('privacyOverlay');
-
-// Edit time modal events
-document.getElementById('editTimeSaveBtn').addEventListener('click', saveEditTime);
-document.getElementById('editTimeCancelBtn').addEventListener('click', cancelEditTime);
-document.getElementById('editTimeInput').addEventListener('keydown', handleEditTimeKeydown);
-backdropClose('editTimeOverlay');
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshFromOtherTabs(); else touchSeen(); });
+window.addEventListener('pageshow', e => { if (e.persisted) refreshFromOtherTabs(); });
+window.addEventListener('pagehide', touchSeen);
+setInterval(tick, 1000);
+setInterval(touchSeen, 10000);
 
 // ── MIGRATION: dys_v3 cookie → localStorage (dys_today_v4)
 // TODO: remove this function once existing users have migrated (~3 months)
@@ -1058,19 +1221,20 @@ function migrateLegacyCookie() {
   if (!match) return;
   try {
     const old = JSON.parse(decodeURIComponent(match.slice(CK.length + 1)));
-    if (old && old.tasks && old.tasks.length && !loadToday()) {
-      saveToday({ date: old.date || dateKey(), tasks: old.tasks, groups: [] });
+    if (old && old.tasks && old.tasks.length && !readKey(LS_TODAY)) {
+      writeKey(LS_TODAY, JSON.stringify({ date: old.date || dateKey(), tasks: old.tasks, groups: [] }));
     }
   } catch (e) { }
   document.cookie = `${CK}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
 }
 
 // ── INIT ──
-(function () { const p = new URLSearchParams(window.location.search); const lp = p.get('lang'); if (lp === 'en' || lp === 'es') currentLang = lp; })();
 hydrateIcons();
 applyTheme(currentTheme);
-applyLang();
 migrateLegacyCookie();
-checkNewDay();
+syncState();
+applyLang();
+askAboutGap();
 render();
 tick();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => { });
