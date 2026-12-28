@@ -2,7 +2,7 @@
 
 [English](README.md) · **Español**
 
-Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos, historial permanente y reportes en PDF. Sin cuentas, sin backend, sin datos en la nube. En desarrollo desde 2025.
+**Hazlo. Mídelo. Listo.** Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos, historial permanente y reportes en PDF. Sin cuentas, sin backend, sin datos en la nube. En desarrollo desde 2025.
 
 **[Ver en vivo → doyourstuff.com](https://doyourstuff.com/?lang=es)** · [Licencia MIT](LICENSE)
 
@@ -18,7 +18,11 @@ Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos,
 - Reordena los grupos y las tareas dentro de cada grupo.
 - Guarda cada día en el historial automáticamente cuando cambia la fecha.
 - Consulta el día actual y los anteriores, agrupados por mes, en **Reportes**.
+- Consulta el tiempo por grupo de la semana, el mes o todo el historial, y expórtalo a CSV.
 - Descarga un reporte en PDF de cualquier día.
+- Guarda un respaldo de tus datos y restáuralo en otro dispositivo.
+- Deshaz la eliminación de una tarea.
+- Instálala como app y úsala sin conexión.
 - Empieza el nuevo día desde cero, o pasa las tareas con o sin sus tiempos.
 - Cambia entre español e inglés, y entre tema claro y oscuro.
 
@@ -26,7 +30,7 @@ Rastreador de tareas diarias minimalista, con cronómetro en cada tarea, grupos,
 
 ## Tecnología
 
-Una single-page app estática en HTML, CSS y JavaScript puros, sin framework ni proceso de compilación. [jsPDF](https://github.com/parallax/jsPDF) y Google Fonts se cargan desde CDN.
+Una single-page app estática en HTML, CSS y JavaScript puros, sin framework ni proceso de compilación. [jsPDF](https://github.com/parallax/jsPDF) y la tipografía [Archivo](https://github.com/Omnibus-Type/Archivo) se sirven desde el propio sitio, así que nada se carga de terceros salvo Cloudflare Web Analytics.
 
 | Archivo | Propósito |
 |---|---|
@@ -34,6 +38,9 @@ Una single-page app estática en HTML, CSS y JavaScript puros, sin framework ni 
 | `styles.css` | Diseño visual, layout responsivo y temas |
 | `app.js` | Estado, cronómetros, grupos, i18n, almacenamiento, exportación a PDF y eventos |
 | `images/` | Ícono de la app y miniatura para redes sociales |
+| `fonts/`, `vendor/` | Archivo (OFL) y jsPDF (MIT) |
+| `sw.js`, `manifest.webmanifest` | Uso sin conexión e instalación |
+| `tests/` | Pruebas automáticas |
 | `_redirects` | Reglas de rutas para la SPA (Cloudflare Pages) |
 | `sitemap.xml` | Sitemap bilingüe |
 
@@ -45,9 +52,15 @@ Una single-page app estática en HTML, CSS y JavaScript puros, sin framework ni 
 python3 -m http.server 8080
 ```
 
-Luego abre `http://localhost:8080/?lang=es`. La app abre en inglés de forma predeterminada; usa el selector ES/EN o el parámetro `lang` para cambiarlo.
+Luego abre `http://localhost:8080/?lang=es`. La app abre en el idioma (español o inglés) y tema del navegador; usa el selector ES/EN o el parámetro `lang` para cambiar el idioma.
 
 Usa un servidor HTTP en lugar de abrir `index.html` directamente, para que `localStorage` se comporte de forma consistente.
+
+### Pruebas
+
+```bash
+cd tests && npm install && npx playwright install chromium && npm test
+```
 
 ---
 
@@ -62,6 +75,7 @@ id          timestamp único
 title       nombre de la tarea
 status      idle | running | paused | done
 elapsed     milisegundos acumulados
+carried     parte de elapsed que corresponde a días anteriores
 startedAt   timestamp del inicio actual, o null
 createdAt   timestamp de creación
 finishedAt  timestamp de finalización, o null
@@ -79,7 +93,9 @@ Las tareas nuevas van a un grupo predeterminado. El botón de carpeta mueve la t
 Cuando cambia la fecha, el día anterior se guarda en el historial y la app ofrece:
 
 1. **Empezar de cero**, borrando todas las tareas.
-2. **Pasar las tareas**, conservando sus tiempos acumulados o reiniciándolos.
+2. **Pasar las tareas**, conservando sus tiempos acumulados o reiniciándolos. Las terminadas no pasan, a menos que lo pidas.
+
+Si un cronómetro sigue activo a medianoche, su tiempo se reparte entre los dos días y continúa. El tiempo conservado de días anteriores no se suma al total del nuevo día.
 
 ### Reportes
 
@@ -91,17 +107,24 @@ Todo se guarda en el `localStorage` del navegador:
 
 | Clave | Contenido |
 |---|---|
-| `dys_today_v4` | Día actual: `{ date, tasks[], groups[] }` |
+| `dys_today_v4` | Día actual: `{ date, tasks[], groups[], pendingDay? }` |
 | `dys_history_v4` | Días anteriores: `[{ date, tasks[], groups[], totalMs }]` |
+| `dys_last_seen` | Última hora en que la app estuvo abierta con un cronómetro activo |
 | `dys_default_group` | Id del grupo predeterminado |
 | `dys_lang` | Idioma (`es` / `en`) |
 | `dys_theme` | Tema (`light` / `dark`) |
 
-Si hay un cronómetro activo al cerrar la pestaña, se pausa y se guarda.
+Si hay un cronómetro activo al cerrar la app, al volver pregunta si ese tiempo cuenta. Las pestañas abiertas se mantienen sincronizadas.
+
+Los respaldos son archivos JSON. Restaurar uno agrega los días y tareas que falten y nunca reemplaza los existentes.
 
 ### Internacionalización
 
 Todos los textos de la interfaz están en el objeto `LANGS` de `app.js`, incluidos los modales, las etiquetas del PDF y el título y la descripción SEO.
+
+### Diseño
+
+El logo es un reloj cuyas manecillas forman un ✓. El amarillo (`#FFD000`) es el color de la marca y, dentro de la app, significa una sola cosa: esto está corriendo ahora.
 
 ---
 
